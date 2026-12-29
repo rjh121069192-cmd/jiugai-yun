@@ -15,8 +15,17 @@
     <noscript>旧改云管理系统需要启用 JavaScript。</noscript>
   </div>
   <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+  <!-- 纯静态演示模式（GitHub Pages / file://）也要跑同一套业务引擎：catalog → … → actions 顺序与 index.html / server/engine.js 一致 -->
   <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/contract.js"></script>
+  <script src="assets/js/roles.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/calc.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/actions.js"></script>
   <script src="assets/js/pick.js"></script>
+  <!-- 有 /api 后端时 admin-local.js 原样转发 fetch；静态托管时用浏览器内同构引擎 + localStorage 执行接口 -->
+  <script src="assets/js/admin-local.js"></script>
   <script src="assets/js/admin.js"></script>
 </body>
 </html>

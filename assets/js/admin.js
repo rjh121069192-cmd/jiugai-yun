@@ -158,6 +158,11 @@
 
   /* ---------- HTTP（同源 Cookie 自动带上） ---------- */
   function call(method, path, body) {
+    // 纯静态托管（GitHub Pages / file://）没有 /api 后端：交给 admin-local.js 用同构引擎 + localStorage 在浏览器里执行；
+    // 同源有后端（npm start）时 admin-local.js 会把请求原样 fetch 出去，返回结构与下面的 fetch 分支一致。
+    if (window.B18 && window.B18.adminLocal && typeof window.B18.adminLocal.call === 'function') {
+      return window.B18.adminLocal.call(method, path, body);
+    }
     var init = { method: method, credentials: 'same-origin', headers: {} };
     if (body !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(body); }
     return fetch(path, init).then(function (res) {
@@ -174,6 +179,9 @@
   /* ---------- 登录页 ---------- */
   // 演示账号共用同一个密码；点下方角色按钮只把账号和密码填进输入框，登录仍走表单提交。
   var DEMO_PASSWORD = 'b18demo';
+  function localMode() {
+    return !!(window.B18 && window.B18.adminLocal && window.B18.adminLocal.isLocal && window.B18.adminLocal.isLocal());
+  }
   function renderLogin(msg) {
     root.innerHTML =
       '<div class="admin-login">' +
@@ -188,6 +196,7 @@
             '<button type="button" class="admin-demo-btn" data-admin-user="manager">工程管家 · 张工</button>' +
             '<button type="button" class="admin-demo-btn" data-admin-user="admin">管理员</button>' +
           '</div></div>' +
+          (localMode() ? '<p class="admin-mode-note" data-admin-mode-note>纯静态演示模式：当前页面没有后端服务，登录与操作都在本机浏览器完成；数据保存在这台设备的浏览器里，并与客户系统「本地演示」共用同一份订单。</p>' : '') +
           '<a class="admin-back-link" href="index.html">← 返回客户系统</a>' +
         '</form>' +
       '</div>';
@@ -517,6 +526,7 @@
       '<nav class="admin-nav" aria-label="管理导航">' + nav + '</nav>' +
       '<div class="admin-user"><span class="admin-user-name" data-admin-user-name>' + esc(S.user.name || S.user.username) + '</span>' +
       '<span class="admin-role-badge" data-admin-role="' + esc(S.user.role) + '">' + esc(roleName(S.user.role)) + '</span>' +
+      (localMode() ? '<span class="admin-mode-badge" data-admin-mode>纯静态演示</span>' : '') +
       '<button type="button" class="admin-btn admin-btn-ghost admin-btn-sm" data-logout>退出</button></div>' +
       '</div></header>';
   }
@@ -1798,6 +1808,16 @@
 
   function boot() {
     if (window.B18 && window.B18.pick) window.B18.pick.bind(root);
+    // 模式探测是异步的：探测为本地模式后补一次登录卡重绘，把「纯静态演示模式」说明显示出来（用户已经看到错误提示时不打断）。
+    if (window.B18 && window.B18.adminLocal && typeof window.B18.adminLocal.ready === 'function') {
+      window.B18.adminLocal.ready(function (mode) {
+        if (mode !== 'local' || S.user) return;
+        if (!root.querySelector('#admin-login-form')) return;
+        var err = root.querySelector('[data-admin-error]');
+        if (err && !err.hidden) return;
+        renderLogin('');
+      });
+    }
     call('GET', '/api/auth/me').then(function (r) {
       if (r.status === 200 && r.body && r.body.ok && r.body.user) {
         S.user = r.body.user;

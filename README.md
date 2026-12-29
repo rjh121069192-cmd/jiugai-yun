@@ -75,9 +75,9 @@
 
 ## 运行
 
-**纯静态（在线体验 / 本地文件）**：直接打开 `index.html`（或访问 <https://rjh121069192-cmd.github.io/jiugai-yun/>）。无构建、无 npm、无外部请求；本地演示模式状态存 `localStorage`，页头可切客户 / 装修业务员 / 工程管家。
+**纯静态（在线体验 / 本地文件）**：直接打开 `index.html`（或访问 <https://rjh121069192-cmd.github.io/jiugai-yun/>）。无构建、无 npm、无外部请求；本地演示模式状态存 `localStorage`，页头可切客户 / 装修业务员 / 工程管家。管理系统在纯静态下同样可用：打开 `admin.html`（或 <https://rjh121069192-cmd.github.io/jiugai-yun/admin.html>），点登录卡下方三个角色按钮自动填入账号密码，再点「登录管理系统」；登录会话、订单状态与操作动态都存在本机浏览器的 `localStorage` 里，订单与客户系统「本地演示」共用同一份，顶栏会显示「纯静态演示」标记。
 
-**完整演示（含接口与管理系统）**：需要 **Node ≥ 22.5**（`node:sqlite`），零 npm 依赖。
+**完整演示（含 Node 接口、SQLite 与管理系统登录会话）**：需要 **Node ≥ 22.5**（`node:sqlite`），零 npm 依赖。此时管理系统走服务端接口，角色与动作由服务端复核。
 
 ```powershell
 npm start            # 等价于 node server/server.js
@@ -94,6 +94,7 @@ node tests/calc.test.js      # 计价 / 状态机：97 组，2469 条断言
 node tests/api.test.js       # 后端 / 权限 / 持久化：12 组，694 条断言
 node tests/e2e.mjs           # 全链路 CDP（需本机 Chrome；可用 CHROME 指定路径；B18_E2E_URL 可指定线上地址）：587 条检查
 node tests/admin.e2e.mjs     # 管理系统 CDP（真实临时 SQLite + headless Chrome）：163 条检查
+node tests/admin-static.e2e.mjs  # 管理系统纯静态演示模式 CDP（只托管静态文件、无 /api 后端 + headless Chrome）：28 条检查
 ```
 
 `npm test` 等价于第一条，`npm run test:api` / `test:e2e` / `test:admin` 等价于其余三条。逐版本验收记录（含线上 569 条复测、375px 窄屏、打印 1 页 PDF）见 [`tests/acceptance.md`](tests/acceptance.md)。
