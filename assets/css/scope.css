@@ -1,0 +1,120 @@
+/* 改造范围（屏 2）：整屋全改 / 局部改 → 整间重做 / 只改一部分 */
+.scope-page { gap: 22px; }
+
+.scope-official {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 16px 22px; border-radius: 18px;
+}
+.scope-official.is-current { border-color: #cfdfd5; background: var(--brand-soft); }
+.scope-official-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.scope-official-copy .b18-badge { align-self: flex-start; }
+.scope-official-copy strong { font-size: 16px; line-height: 1.5; }
+.scope-official-copy small { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+
+.scope-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); gap: 18px; align-items: start; }
+.scope-wizard { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+.scope-q { display: flex; flex-direction: column; gap: 8px; }
+/* .scope-q 自带 display:flex，会盖过 UA 的 [hidden]{display:none}，必须显式隐藏未选中的面板 */
+.scope-q[hidden] { display: none; }
+.scope-q-title {
+  display: flex; align-items: center; gap: 8px; margin: 4px 0 0;
+  font-family: var(--font-serif); font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--ink);
+}
+.scope-q-title span {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%;
+  background: var(--brand-soft); color: var(--brand-600); font-family: var(--font-sans); font-size: 11.5px; font-weight: 700;
+}
+.scope-q-title--first { margin-top: 0; }
+
+.scope-kind-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.scope-kind {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 0;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); color: var(--ink-2);
+}
+.scope-kind strong { font-size: 15px; color: var(--ink); line-height: 1.5; }
+.scope-kind small { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.scope-kind:hover { border-color: var(--brand); }
+.scope-kind.is-on { border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 0 0 2px rgba(47, 92, 77, .08); }
+.scope-kind.is-on strong { color: var(--brand-600); }
+
+.scope-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.scope-opts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scope-opts--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.scope-opt {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 0;
+  border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 9px 12px; color: var(--ink-2);
+}
+.scope-opt strong { font-size: 13.5px; line-height: 1.5; }
+.scope-opt small { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.scope-opt.is-on { border-color: var(--brand); background: var(--brand-soft); }
+.scope-opt.is-on strong { color: var(--brand-600); }
+.scope-opt--room { align-items: center; text-align: center; padding: 10px 6px; }
+
+.scope-parts { margin-top: 2px; display: flex; flex-direction: column; gap: 8px; }
+.scope-part-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.scope-part {
+  display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-strong); background: var(--paper);
+  border-radius: 999px; padding: 7px 14px 7px 10px; font-size: 13px; color: var(--ink-2);
+}
+.scope-part-box {
+  width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--line-strong);
+  display: inline-grid; place-items: center; font-size: 10px; color: #fffdf9; background: var(--paper);
+}
+.scope-part.is-on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-600); }
+.scope-part.is-on .scope-part-box { background: var(--brand); border-color: var(--brand); }
+
+.scope-summary { padding: 24px 22px 22px; }
+.scope-summary-eyebrow { margin: 0 0 4px; color: rgba(248, 245, 238, .7); font-size: 11.5px; letter-spacing: .14em; }
+.scope-summary-title { margin: 0 0 6px; font-family: var(--font-serif); font-size: 22px; line-height: 1.35; }
+.scope-summary-pricing { margin: 0 0 2px; font-size: 13px; color: rgba(248, 245, 238, .85); }
+.scope-summary-count { margin: 0 0 8px; font-size: 13px; color: rgba(248, 245, 238, .85); min-height: 1em; }
+.scope-summary-refs { border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 8px; margin-bottom: 10px; }
+.scope-summary .scope-refs-source { color: rgba(248, 245, 238, .6); font-size: 11px; line-height: 1.55; margin: 0 0 6px; }
+.scope-summary .scope-ref-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.scope-summary .scope-ref-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; font-size: 12px; color: rgba(248, 245, 238, .88); }
+.scope-summary .scope-ref-list strong { color: #fffdf9; font-weight: 600; white-space: nowrap; }
+.scope-summary .scope-ref-list small { grid-column: 1 / -1; color: rgba(248, 245, 238, .58); font-size: 11px; }
+.scope-summary-hint { margin: 8px 0 0; font-size: 12.5px; color: rgba(248, 245, 238, .78); line-height: 1.6; }
+.scope-summary-note { margin: 4px 0 0; font-size: 11.5px; color: rgba(248, 245, 238, .55); line-height: 1.55; }
+.scope-apply-btn { margin-top: 8px; }
+/* v1.6：深绿卡上的主按钮改米白底 + 深绿字（原先品牌绿撞同色卡片，不突出） */
+.scope-summary .b18-btn-primary { background: #fffdf9; border-color: #fffdf9; color: var(--brand-600); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+.scope-summary .b18-btn-primary:hover { background: #f5eee2; border-color: #f5eee2; color: var(--brand-600); }
+.scope-summary .b18-btn-primary:focus-visible { outline: 2px solid #fffdf9; outline-offset: 2px; }
+.scope-apply-btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+.scope-result-card { padding: 22px 24px 20px; }
+.scope-result-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.scope-result-title { margin: 2px 0 8px; font-family: var(--font-serif); font-size: 24px; line-height: 1.35; }
+.scope-result-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.scope-result-actions { flex: none; }
+.scope-item-list { list-style: none; margin: 14px 0 10px; padding: 0; display: grid; gap: 6px; }
+.scope-item-list li {
+  display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--paper-2); font-size: 13.5px;
+}
+.scope-item-name { flex: 1; min-width: 0; }
+.scope-item-qty { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+.scope-item-state { flex: none; font-size: 12px; color: var(--pending); background: var(--pending-bg); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+
+.scope-ref-card { padding: 16px 20px 18px; }
+.scope-refs-source { margin: 0 0 8px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.scope-ref-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.scope-ref-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: baseline; font-size: 13px; color: var(--ink-2); }
+.scope-ref-list strong { color: var(--ink); white-space: nowrap; }
+.scope-ref-list small { grid-column: 1 / -1; color: var(--muted); font-size: 11.5px; }
+
+@media (max-width: 960px) {
+  .scope-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .scope-opts { grid-template-columns: 1fr 1fr; }
+  .scope-kind-grid { grid-template-columns: 1fr; }
+  .scope-wizard { padding: 18px 16px 20px; }
+  .scope-summary { padding: 20px 18px 20px; }
+  .scope-result-card { padding: 16px 14px; }
+  .scope-official { padding: 14px 16px; }
+  /* 结果页：操作按钮组在窄屏占满一行，避免 flex:none 的 max-content 宽度把页面撑宽 */
+  .scope-result-top { flex-direction: column; align-items: stretch; }
+  .scope-result-actions { flex: 1 1 auto; width: 100%; }
+}

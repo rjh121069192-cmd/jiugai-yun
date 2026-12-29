@@ -1,0 +1,61 @@
+/* v1.6：合同签订屏（#/contract）—— 合同纸面 / 双方签署 / 打印只留合同 */
+.contract-page { display: flex; flex-direction: column; gap: 16px; }
+.contract-head { align-items: flex-start; }
+.contract-gate { padding: 24px; }
+.contract-sheet { padding: 28px 30px 26px; }
+.contract-sheet-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.contract-brand { margin: 0 0 2px; color: var(--clay); font-size: 12px; letter-spacing: .14em; }
+.contract-sheet-head h2 { margin: 0; font-family: var(--font-serif); font-size: 24px; }
+.contract-no { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: var(--muted); }
+.contract-no strong { font-size: 14px; color: var(--ink); }
+.contract-parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 16px 0 4px; }
+.contract-parties > div { min-width: 0; }
+.contract-parties .is-wide { grid-column: 1 / -1; }
+.contract-parties dt { color: var(--muted); font-size: 12px; }
+.contract-parties dd { margin: 2px 0 0; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+.contract-sub { margin: 20px 0 8px; font-size: 14.5px; color: var(--brand-600); }
+.contract-amount { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 14px; }
+.contract-amount strong { font-family: var(--font-serif); font-size: 28px; color: var(--ink); }
+.contract-upper { color: var(--muted); font-size: 12.5px; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.contract-rows { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 13.5px; }
+.contract-rows th, .contract-rows td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.contract-rows thead th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.contract-rows td:first-child { white-space: normal; }
+.contract-pending { margin: 8px 0 0; color: var(--pending); font-size: 12.5px; }
+.contract-term { margin: 0; font-size: 14px; color: var(--ink-2); }
+.contract-pay { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.contract-pay li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); }
+.contract-pay .pay-name { font-size: 12.5px; color: var(--muted); }
+.contract-pay .pay-pct { font-size: 12px; color: var(--muted); }
+.contract-pay strong { font-size: 17px; color: var(--ink); }
+.contract-terms { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 13.5px; line-height: 1.8; display: flex; flex-direction: column; gap: 4px; }
+.contract-signs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+.contract-signs > div { display: flex; flex-direction: column; gap: 4px; }
+.contract-signs span { color: var(--muted); font-size: 12px; }
+.contract-signs strong { font-size: 14px; }
+.contract-sign-card { padding: 20px 22px; }
+.contract-sign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.contract-sign-box { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); }
+.contract-sign-box h3 { margin: 0; font-size: 14px; }
+.contract-agree { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+.contract-signed { padding: 18px 22px; }
+.contract-signed-line { margin: 0 0 10px; color: var(--ok); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.contract-signed-actions { margin-bottom: 6px; }
+.contract-create .b18-btn, .contract-tools .b18-btn { margin-top: 6px; }
+.contract-create { padding: 20px 22px; }
+
+@media (max-width: 760px) {
+  .contract-pay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contract-sign-grid { grid-template-columns: 1fr; }
+  .contract-parties { grid-template-columns: 1fr; }
+  .contract-sheet { padding: 20px 16px; }
+  .contract-sheet-head h2 { font-size: 20px; }
+}
+
+@media print {
+  .contract-head, .contract-create, .contract-sign-card, .contract-signed, .contract-tools { display: none !important; }
+  .contract-page { display: block; }
+  .contract-sheet { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .contract-rows { min-width: 0; }
+}

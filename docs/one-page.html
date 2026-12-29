@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旧改云 · 一页落地说明 | B18 旧房免拆翻新在线服务</title>
+<style>
+  :root{
+    --ink:#26231f; --muted:#6f665c; --line:#ddd2c2; --paper:#fffdf9;
+    --brand:#2f5c4d; --brand-soft:#e9f0eb; --clay:#b9653f; --clay-soft:#f6e6dc;
+    --pending:#96602a; --pending-bg:#fbf1e2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#f1ece2;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:14px;line-height:1.7}
+  a{color:var(--brand);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;word-break:break-all}
+  .sheet{max-width:900px;margin:26px auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:38px 42px 30px;box-shadow:0 20px 50px rgba(38,35,31,.08)}
+  .top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:2px solid var(--brand);padding-bottom:18px}
+  .brand{font-size:12px;letter-spacing:.22em;color:var(--clay);font-weight:700;margin:0 0 6px}
+  h1{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:34px;line-height:1.25;margin:0 0 6px;letter-spacing:.02em}
+  .sub{margin:0;color:var(--muted);font-size:13.5px}
+  .meta{text-align:right;font-size:11.5px;color:var(--muted);line-height:1.8;white-space:nowrap}
+  .meta b{display:block;color:var(--brand);font-size:13px;letter-spacing:.06em}
+  h2{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-size:17px;margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+  h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font:600 11px/1 "PingFang SC","Microsoft YaHei",sans-serif;flex:none}
+  p{margin:0 0 8px}
+  .lead{font-size:15px;line-height:1.8}
+  .lead strong{color:var(--brand)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+  ul{margin:0;padding-left:18px}
+  li{margin:0 0 5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+  .chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:11.5px;font-weight:600}
+  .chip--pending{background:var(--pending-bg);color:var(--pending)}
+  .chip--clay{background:var(--clay-soft);color:var(--clay)}
+  table{width:100%;border-collapse:collapse;margin:4px 0 2px;font-size:12.5px}
+  th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:5px 6px;white-space:nowrap}
+  td{border-bottom:1px solid #eee5d8;padding:6px 6px;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .ok{color:var(--brand);font-weight:600}
+  .no{color:var(--pending);font-weight:600}
+  .note{background:var(--pending-bg);border:1px solid #efdfc7;border-radius:10px;padding:8px 12px;font-size:12px;color:#6f4c22;margin-top:8px}
+  .box{background:#faf6ee;border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+  .flow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+  .flow div{background:var(--brand-soft);border-radius:9px;padding:7px 4px;text-align:center;font-size:11.5px;line-height:1.45}
+  .flow b{display:block;color:var(--brand);font-size:12px}
+  .flow .hl{background:var(--clay-soft);color:#7f432a}
+  .flow .hl b{color:var(--clay)}
+  .foot{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;line-height:1.7}
+  .foot a{font-size:11px}
+  .print-only{display:none}
+  @media (max-width:720px){
+    .sheet{margin:0;border-radius:0;padding:24px 18px;border:0}
+    .top{flex-direction:column}
+    .meta{text-align:left;white-space:normal}
+    .cols{grid-template-columns:1fr}
+    .flow{grid-template-columns:repeat(3,1fr)}
+    h1{font-size:28px}
+  }
+  @media print{
+    @page{size:A4;margin:11mm 11mm}
+    body{background:#fff;font-size:9.2pt;line-height:1.55}
+    .sheet{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0}
+    h1{font-size:22pt}
+    h2{font-size:11.5pt;margin:9pt 0 3pt}
+    .top{padding-bottom:6pt}
+    .lead{font-size:10pt}
+    table{font-size:8.6pt}
+    .flow div{font-size:8pt;padding:4pt 2pt}
+    .foot{margin-top:8pt;padding-top:5pt}
+    a{color:inherit;text-decoration:none}
+    .no-break{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <div>
+      <p class="brand">B18 · 旧房免拆翻新在线服务 · 一页落地说明</p>
+      <h1>旧改云 · 免拆翻新在线估价</h1>
+      <p class="sub">先看配色，再出暂估单与待检查项；客户确认下单，上门核查之后签合同：装修业务员生成合同并签乙方、客户签甲方，合同生效才进施工；采购项逐级进场、12 道标准工序依次开工、进度推进到完工。每屏都可「上一步」与「回退」，现场核查与施工进度可逐项记录；页头可切换客户 / 装修业务员 / 工程管家，另附 Node 演示后端与管理系统 admin.html。</p>
+    </div>
+    <div class="meta">
+      <b>官鸥黑客松 · AI+现代商贸</b>
+      需求方：旧改云南家居科技有限公司<br>
+      2026-12-28 · 可在线体验的网页原型<br>
+      <a href="https://rjh121069192-cmd.github.io/jiugai-yun/">rjh121069192-cmd.github.io/jiugai-yun</a>
+    </div>
+  </header>
+
+  <h2><span class="n">1</span>一句话</h2>
+  <p class="lead">为旧改云南做的「免拆翻新在线服务」网页原型：业主先定<strong>改造范围</strong>（整屋全改 / 局部改 · 整间重做 / 只改一部分），整屋全改再<strong>先选风格、后选配色</strong>（局部改不选风格，生成清单后直达暂估单；该风格 3–5 色，可展开 16 色），拿到<strong>暂估单与待检查项</strong>，预约现场核查；客户确认下单（冻结 DD 单号与金额）；工作人员确认现场记录后，价格从 <strong>960 元</strong> 更新为 <strong>1,080 元</strong>，并生成<strong>施工单</strong>：<strong>采购项</strong>逐级 待采购 → 已下单 → 已到货 → 已进场，<strong>节点</strong>满足条件才开工，完成节点推进<strong>进度</strong>直到 100% 完工。官方 7 条模拟数据作为基线保留；另有 25 项项目库、6 个方案模板、按改造范围生成清单与变更记录。按范围生成的清单数量为示例、单价待核价，参考区间只作文字提示、不进合计。</p>
+
+  <div class="cols">
+    <section class="no-break">
+      <h2><span class="n">2</span>26 小时内新增了什么</h2>
+      <ul>
+<li><b>v1.11 验收与可修改补齐：</b>① 每道工序完成后由客户在客户系统逐节点验收（可退回返工，退回必须写原因）；12 道工序全部由客户验收后工程管家才能提交竣工验收申请（<code>acceptAppliedAt</code>），再由客户确认（<code>acceptedAt</code>）或退回；② 合同草稿可改（甲乙方 / 地址 / 内容 / 金额 / 工期 / 付款比例 / 条款 / 补充说明）与「撤回重签」，生效后冻结；现场实测 / 待整改 / 施工日报 / 材料消耗 / 施工日志 / 节点备注都能改；③ 所有自由文本输入换成「点一下弹出预设、点选直接填入」（18 组约 80 条，仍可手打）；④ 管理端与客户端都有按状态派生的「下一步」引导条与可点的 4 步条；⑤ 测试：calc 96 组 / 2329 条、api 12 组 / 694 条、e2e 569 条、admin.e2e 153 条，全部通过。</li>
+<li><b>v1.10 把整条链在管理系统里接通（现场核查 → 出具核查单 → 双方确认 → 更新报价 → 合同 → 采购 → 施工 → 进度 → 验收）：</b>① 服务端引擎按 7 个前端脚本的 mtimeMs + size 热重载（改脚本不用重启），<code>/api/health</code> 的 version 改取加载中的 <code>B18.version</code> 并带 engineAt——修掉「页面 1.9.1、接口逻辑 1.8」的错位（旧进程里没有 issueOnsiteReport，点「出具核查单」永远 403）；② 管理员可代行装修业务员 / 工程管家的全部业务动作（客户动作仍只在客户系统由访客做，管理员调客户动作 403）；③ 管理端工地详情新增现场核查录入区（现场信息 4 字段、核查表官方 8 / 扩展 4 行「正常 / 需处理 / 不涉及」+ 备注、实测、待整改、官方修补 3㎡ × 40 元预览）+ 出具后锁定；新增 ⑥ 施工记录区（施工日报 / 材料消耗 / 人材机单价 / 施工日志）、节点「进度填报」「调整节点计划」、页头 4 步条（现场核查 → 合同签订 → 采购施工 → 竣工验收）与阶段派生、「↺ 回退上一步」；④ ¥0 不能下单、没下单且 ¥0 不能自动补单、下单金额 ¥0 不能生成合同；老数据 0 元订单由客户在暂估单点「更新下单金额」（refreshOrder，单号不变）。<b>517 条 CDP 检查 + 616 条 API 断言 + 134 条管理系统检查 + 2048 条数据断言</b>。</li>
+<li><b>v1.9.1 首屏「核查流程」卡 + 双方确认清单 + 核查单补全：</b>现场核查页页头下新增 4 步流程卡（① 现场核查 已记录 x / y → ② 出具核查内容 未出具 / 已出具 · HC-… → ③ 双方确认 → ④ 更新报价 ¥960 → ¥1,080），当前该点的按钮就在首屏——没填全时按钮禁用并写明还差几项，旁边「未记录项全部标为正常」「去填核查表 ↓」；不用翻三屏就能出具、签字、确认、去签合同。③ 卡加双方确认状态清单（业主 / 委托人、现场核查人 的姓名 · 签字时间，已说明 已勾选 / 未勾选，确认并更新报价 确认人 · 时间 · ¥960 → ¥1,080）；已确认页加确认摘要（核查单号 / 施工单号 / 确认人 / 双方确认时间）；已确认后不再出现可点的「撤回重出」，v1.8 旧记录（无核查单快照）不再显示「未出具」与出具按钮；打印版现场核查单补 核查单号 / 出具人 / 出具时间 / 调整前 → 调整后报价 / 双方签字时间 / 确认人。<b>509 条 CDP 检查 + 481 条 API 断言 + 110 条管理系统检查 + 1921 条数据断言</b>。</li>
+        <li><b>v1.9 现场核查三步（出具核查内容 → 双方确认 → 更新报价）：</b>现场核查页拆成带序号的三段——① 现场核查表（新增「未记录项全部标为正常」，填全才能出具）→ ② 工程管家「出具核查单」（HC 单号，锁定核查结论 / 实测 / 待整改 / 报价调整，960 → 1,080 只出预览、不改报价；出具后现场记录锁定，可「撤回重出」）→ ③ 双方确认（业主 / 委托人与现场核查人留名 + 勾选已说明；客户系统访客只能签业主与已说明）→ 工程管家「双方确认并更新报价」才改价并生成施工单，之后才出现「去签合同 →」。管理系统工地详情同步：未出具 → 已出具 · 待双方确认 → 已确认，含 HC 单号、核查结论 x / y、实测 / 待整改条数、报价 ¥960.00 → ¥1,080.00、出具 / 确认人与时间；/api/summary 增 onsite 摘要。<b>489 条 CDP 检查 + 481 条 API 断言 + 110 条管理系统检查 + 1921 条数据断言</b>。</li>
+        <li><b>v1.8 预约详情 + 确定预约 + 安排上门人员：</b>管理系统「预约确认」列表加上门人员列与预约详情入口（#/appointments/&lt;订单id&gt;），详情里能看到预约编号、上门时间、状态、提交 / 确定预约 / 安排上门的时间与经办人，联系人、手机号、上门地址、备注，房屋类型 / 面积 / 居住状态 / 木地板 / 期望完工与客户勾选的上门前准备；装修业务员和管理员都能在详情里选上门人员（默认张工 · 工程管家，可选李顾问 · 装修业务员）后「确定预约并安排上门」，现场核查确认前可改派，工程管家仍负责现场核查确认；管理员其余业务动作只读。新增 GET /api/staff 与 appointment.assignee / assigneeRole / assignedAt / assignedBy。<b>471 条 CDP 检查 + 416 条 API 断言 + 104 条管理系统检查 + 1778 条数据断言</b>。</li>
+        <li><b>v1.7 局部改不选风格 + 访客与员工分离：</b>范围向导选「局部改」（整间重做 / 只改一部分）生成清单后直达暂估单，不再经过风格配色屏（步骤条 7 步，上一步指向范围，手输 #/design 自动回到暂估单；整屋全改与官方样例照旧先选风格配色）；暂估单右侧数量 / 单位 / 单价 / 小计 / 状态向下对齐到第二行备注输入框；预约把日期与上门时段合成一块「上门时间」，手机号单独一行；管理系统只保留 3 个独立员工账号（sales 装修业务员 / manager 工程管家 / admin 管理员，密码 b18demo），客户系统改为免登录的共用「访客」guest（没有 customer 账号，没有登录卡，v1.6 旧库自动迁移成访客并保留订单）。<b>471 条 CDP 检查 + 383 条 API 断言 + 79 条管理系统检查 + 1717 条数据断言</b>。</li>
+        <li><b>v1.6 合同 + 12 道工序 + 角色 + 后端：</b>新增第 7 屏「合同签订」——现场确认后装修业务员生成合同（HT 单号，价款 = 下单冻结金额并写人民币大写，只快照已定价明细，工期 26 天，付款节点 30/30/30/10，5 条条款），客户签甲方（须勾选同意）、业务员签乙方，两方签完才生效并解锁施工；施工单固定 12 道标准工序（开工交底 → … → 竣工验收，55 个可勾选施工项，节点进度 = max(手动, 施工项比)）；客户 / 装修业务员 / 工程管家三角色白名单 + 越权文案，本地演示可在页头切换；零依赖 Node 演示后端（node:sqlite 4 表 + node:vm 同构引擎 + HttpOnly 会话）与管理系统 admin.html（工作台 / 预约确认 / 合同签订 / 工地进度 / 材料与成本 / 账号与角色）；界面三修（暂估单列对齐、范围屏主按钮米白底品牌绿字、预约成功卡「确定预约」）。<b>433 条 CDP 检查 + 350 条 API 断言 + 72 条管理系统检查 + 1680 条数据断言</b>。</li>
+<li><b>8 个可操作屏：</b>旧改知识问答与咨询采集（3 组 12 题 + 搜索 + 已读）、<b>改造范围</b>（整屋全改 / 局部改 · 整间重做 / 只改一部分）、风格与配色（先选风格再看 3–5 色，可展开 16 色；3 格对比、设主色）、暂估单（全行可编辑数量/单位/单价/记录、可打印）、预约现场核查、现场记录、合同签订（合同草稿 → 生成 → 甲方 / 乙方签字 → 生效）、施工（采购 · 进场 / 施工节点 / 进度）。</li>
+        <li><b>一套讲得清的口径：</b>7 条组委会模拟记录；墙面涂刷 32㎡×30＝960；基层局部修补 3㎡×40＝120；合计 1,080；窗边起皮、木地板保护、可施工日期 3 项始终「待核查」。扩展项目单价为空即「待核价」，不显示 0 元。</li>
+        <li><b>可扩展框架：</b>16 色（官方 2 + 演示 14）、5 类 25 项项目库、6 个方案模板（官方 + 4 扩展 + 空白）、头部「方案」抽屉（模板 + 最近 40 条变更记录）、项目库抽屉（暂估单与现场共用）。</li>
+<li><b>全行可编辑与可恢复：</b>官方行（墙面涂刷、窗边起皮、木地板保护、可施工日期、现场确认后的基层局部修补）与扩展行都可改；可施工日期只改记录不参与计价；官方改写记录在 officialEdits 中，标「已修改」、可单行还原、可恢复整份官方样例。</li>
+<li><b>并行开发与验收：</b>3 条开发线（配色/知识、暂估/项目库、现场/进度）＋总控；103 条全链路 CDP 验收 + 339 条数据断言通过；官方 5 分钟主线与扩展模板双路径。</li>
+        <li><b>v1.2 五屏增强：</b>咨询（需求采集 + 12 题搜索 + 已读）、配色（HEX/HSL 参数 + 明度筛选 + 收藏 + 相近色）、预约（快捷日期 + 预约编号 + 进度时间线 + 准备清单 + .ics）、现场核查（核查清单 + 实测录入实时演算 + 示意 + 备注）、更新（采购勾选/进度条 + 施工日志 + 完工登记 + 更新记录）；183 条 CDP 检查 + 464 条数据断言。</li>
+        <li><b>v1.4 施工：</b>暂估单「确认下单 →」冻结 DD 单号与下单金额；现场确认生成施工单 SG 单号（3 节点 + 2 采购项）；采购项 待采购 → 已下单 → 已到货 → 已进场（可填实到数量，短少标缺、禁用验收、补登记到货后验收）；节点开工 = 前一节点完成 + 本节点采购项全部进场；进度 0% → 33% → 67% → 100% 完工；施工日志与状态刷新保留；旧链接 #/progress 兼容到 #/build；325 条 CDP 检查 + 956 条数据断言。</li>
+        <li><b>v1.5 现场与进度补齐 + 全屏回退：</b>7 屏统一「← 上一步」（固定 7 屏顺序）+「↺ 回退」（多步撤销，最多 20 步，同控件 8 秒内合并，刷新后保留，无 redo）；现场核查新增现场信息、8 行核查表（正常 / 需处理 / 不涉及 / 待记录 + 备注）、多条实测（≤12）、待整改（≤10，可在施工里标记已整改）、双方确认与可打印核查单；施工「进度」页签新增当前阶段 / 下一步 / 预计完工、可改计划日期的甘特图、计划 vs 实际 S 曲线（内联 SVG）、节点进度填报（总进度 = 各节点 pct 平均，未填报仍 0 → 33% → 67% → 100%）、施工日报、材料消耗（≤采购量）、人材机单价与成本对比（单价自填、留空不计）、竣工验收；<b>397 条 CDP 检查 + 1380 条数据断言</b>。</li>
+        <li><b>v1.3 范围与风格配色：</b>新增第 2 屏「改造范围」（整屋全改 轻改/标准/深度 × 半包/全包；局部改 厨卫/卧室/客厅 × 整间重做/只改一部分），生成清单数量为示例、单价待核价；配色改为先选风格（官方样例 + 5 个演示风格）再看该风格 3–5 色，「查看全部 16 色」展开原色库；暂估单顶部带范围 / 计价方式 / 风格 / 主色摘要与只读「演示参考区间」（源自公开同赛道工程 wangshifu-repair，不进合计）；278 条 CDP 检查 + 692 条数据断言。官方 960 → 1,080 口径不变。</li>
+      </ul>
+    </section>
+    <section class="no-break">
+      <h2><span class="n">3</span>开源复用与实现</h2>
+      <ul>
+        <li><b>没有复制第三方代码。</b>前端零依赖静态站：原生 HTML/CSS/JS，无构建、无 npm、无外部请求，双击 <code>index.html</code> 或任意静态托管即可运行（本地演示模式）。演示后端在 <code>server/</code>，同样零 npm 依赖，需要 Node ≥ 22.5：<code>npm start</code> 同时托管静态文件、<code>/api/*</code> 与管理系统 <code>/admin.html</code>（演示账号 customer / sales / manager / admin，密码 b18demo）。</li>
+        <li><b>思路参考：</b>方案中公开仓库的分项报价单结构、知识库问答方式；v1.3 的计价口径（整屋按㎡ / 厨卫整间按间 / 只改一部分按项按处）与演示参考区间取自公开同赛道工程 <code>wangshifu-repair</code> README「五、报价怎么算」（西安市场参考）；代码、文案与数据映射为本项目自写，区间只作文字提示、不进合计。</li>
+        <li><b>素材与配色：</b>底图为 Rawpixel 的 CC0 客厅照片（经 Openverse 检索），<code>tools/build-colors.py</code> 按墙面遮罩批量生成 16 张 webp；页内固定标注「预置配色示意 · 非实拍」「演示色卡不代表真实色号」。</li>
+<li><b>仓库：</b><a href="https://github.com/rjh121069192-cmd/jiugai-yun">github.com/rjh121069192-cmd/jiugai-yun</a>（公开，标签 v1.11.0，含 README 与验收脚本）。</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2><span class="n">4</span>AI 能力边界：演示里做了什么，没做什么</h2>
+  <table>
+    <thead><tr><th style="width:19%">企业环节</th><th style="width:31%">本次网页原型</th><th>口径与下一步</th></tr></thead>
+    <tbody>
+      <tr><td>旧改知识分享</td><td>3 组 12 个固定问答；官方题只引用 7 条模拟资料，扩展规则题标注「演示规则」</td><td><span class="ok">规则检索 · 演示</span>；下一步接企业知识库</td></tr>
+      <tr><td>人工智能客服</td><td>问题按钮 + 依据标签，不做自由输入与自由生成</td><td><span class="no">未接大模型</span>；避免在演示现场承诺不存在的能力</td></tr>
+      <tr><td>AI 旧房翻新设计</td><td>同一客厅 16 色预置示意（2 官方 + 14 演示），最多 3 色并排对比、可设主色</td><td><span class="no">预置示意，非实时生成，不代表真实色号</span>；下一步接图像生成与真实案例授权</td></tr>
+      <tr><td>AI 旧改预算</td><td>官方按数量 × 单价计算；扩展项数量和演示单价同时为正才进独立小计；未核项目不计入</td><td><span class="ok">规则暂估</span>；官方与扩展小计分离；不把暂估价当最终价</td></tr>
+      <tr><td>AI 采购与施工安排</td><td>已定价行派生采购项（数值数量），逐级 待采购 → 已下单 → 已到货 → 已进场；合同生效后解锁 12 道标准工序（55 个施工项），满足「前序完成 + 采购全部进场」才可开工，节点进度 = max(手动, 施工项比)</td><td><span class="ok">规则推导</span>；不编规格、品牌、单价，不自动下单</td></tr>
+      <tr><td>AI 实时监控</td><td>进度 = 12 道工序节点 pct 平均（完成 100 / 施工中 0–99 / 未开始 0）；节点、施工项与采购状态由工程管家人工推进并落库</td><td><span class="no">人工填报，非实时监控</span>；下一步接现场记录与工单系统</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <section class="no-break">
+      <h2><span class="n">5</span>数据口径（唯一来源：组委会模拟资料）</h2>
+      <table>
+        <thead><tr><th>时点</th><th>构成</th><th style="text-align:right">合计</th></tr></thead>
+        <tbody>
+          <tr><td>核查前 · 暂估</td><td>墙面涂刷 32㎡ × 30 元 = 960 元<br><span class="no">另有 3 项待核查，不写 0 元</span></td><td style="text-align:right"><b>¥960</b></td></tr>
+          <tr><td>现场确认后</td><td>墙面涂刷 960 元 + 基层局部修补 3㎡ × 40 元 = 120 元<br><span class="no">3 项待核查仍不计入</span></td><td style="text-align:right"><b>¥1,080</b></td></tr>
+        </tbody>
+      </table>
+      <div class="note">扩展模板与项目库不是企业真实报价：数量为示例，单价由演示填写，页面顶部固定提示「非组委会数据」；官方 7 条记录与 960 / 1,080 保持不变。禁用表述（云南第一家、唯一、最先进、最低价、保证不超预算、按暂估价结算、周五前一定完工等）均未使用。</div>
+    </section>
+    <section class="no-break">
+      <h2><span class="n">6</span>5 分钟演示路径（8 屏 + 两个工作台）</h2>
+      <div class="flow">
+        <div><b>01</b>咨询<br>12 题 / 3 组</div>
+        <div><b>02</b>范围<br>官方样例 / 整屋 / 局部</div>
+        <div><b>03</b>风格配色<br>官方样例 · 米白</div>
+        <div><b>04</b>暂估<br>960 元</div>
+        <div class="hl"><b>05</b>预约<br>填日期时段</div>
+        <div class="hl"><b>06</b>现场核查<br>3㎡×40</div>
+        <div class="hl"><b>07</b>合同<br>生成 → 甲方 / 乙方签字</div>
+        <div class="hl"><b>08</b>施工<br>12 道工序 → 100%</div>
+      </div>
+      <p style="margin-top:6px"><b>角色路径：</b>客户（官方样例 / 整屋全改先选配色 → 暂估 960 → 确认下单 → 预约；局部改不选配色、生成清单后直达暂估单）→ 页头切「装修业务员」点「确定预约」→ 切「工程管家」开始现场核查 → 确认核查（1,080 元，生成 12 道工序施工单）→ 去签合同 → 切「装修业务员」生成合同并签乙方 → 切「客户」勾选同意并签甲方 → 合同生效，切「工程管家」进入施工：2 项采购逐级进场 → 12 道工序依次开工 / 完成，可勾选施工项 → 100% 完工 → 登记竣工验收。全程约 4 分钟，留 1 分钟问答。</p>
+      <p style="margin-top:4px"><b>管理系统 admin.html：</b>npm start 后打开 /admin.html（独立员工账号 sales / manager / admin，密码 b18demo；客户系统免登录，打开即共用访客）：装修业务员或管理员在「预约确认」点进预约详情，查看手机号 / 备注 / 房屋情况等完整信息并「确定预约 + 安排上门人员」（现场核查确认前可改派）；装修业务员生成合同 / 乙方签字，工程管家现场确认 / 12 道工序 / 施工项 / 采购 / 验收，管理员还可以只读看工作台、材料与成本与账号；按钮按登录角色禁用并说明原因。</p>
+      <p style="margin-top:4px"><b>扩展路径 A（按范围）：</b>范围屏 → 局部改 · 厨房 · 整间重做 → 生成清单（按间计价，单价待核价）→ 直达暂估单（局部改不选风格配色）→ 填演示单价 →「确认下单并预约 →」→ 确认现场 → 施工屏按已定价项目推导采购（墙面涂料 18 平方米）。</p>
+      <p style="margin-top:4px"><b>扩展路径 B（模板）：</b>头部「方案」→「厨房局部翻新」→ 暂估单全部待核价 → 给墙面涂刷填 18㎡ / 50 元 → 演示合计 900 元 → 回风格配色点 3 个演示色卡对比 → 现场确认（不自动加 120）→ 施工屏按已定价项目推导采购 → 「变更记录」查看全流程。</p>
+      <h2 style="margin-top:14px"><span class="n">7</span>下一步合作建议</h2>
+      <ul>
+        <li>先用 7 条模拟数据对齐真实计价口径（保护费、材料、工期、改价权限）；</li>
+        <li>把规则引擎替换为企业真实报价/工单/采购接口，保留「待核查」字段与状态机；</li>
+        <li>接入企业知识库与真实案例授权，再评估 LLM 客服与图像生成 API；</li>
+        <li>从单案例扩展到多房型、多城市，补预约与施工进度的权限、留痕、通知。</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="foot">
+<span>旧改云 · 免拆翻新在线估价　|　B18 命题演示原型　|　<a href="https://github.com/rjh121069192-cmd/jiugai-yun">仓库</a>　|　<a href="https://rjh121069192-cmd.github.io/jiugai-yun/">在线体验</a>　|　标签 v1.11.0</span>
+    <span>2026-12-28　·　本页所有价格与记录均为组委会模拟数据，仅作演示，不构成真实报价或服务承诺。</span>
+  </footer>
+</main>
+</body>
+</html>
