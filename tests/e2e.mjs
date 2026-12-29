@@ -361,6 +361,22 @@ async function main() {
   ok((await evaluate('document.body.innerText')).includes('待业主 / 委托人确认') && (await evaluate('document.body.innerText')).includes('待现场核查人确认'), '按钮下逐条列出缺项原因');
   ok(await evaluate('document.querySelector("#sign-owner").disabled === false'), '已出具后客户可填写业主签字');
   await shot('06b-onsite-report-issued');
+  // v1.13：核查单已出具后，客户在预约屏刷新页面也能点「开始现场核查 →」进现场页签业主 / 勾选已说明
+  await role('customer');
+  await goto('#/appointment');
+  await send('Page.reload', { ignoreCache: true });
+  await waitFor("document.readyState==='complete' && !!document.querySelector('#appt-to-onsite')", 'v1.13 刷新后客户预约屏渲染');
+  ok((await evaluate('B18.session.role')) === 'customer', 'v1.13 刷新后仍是客户角色');
+  ok(await evaluate("document.querySelector('#appt-to-onsite').disabled === false"), 'v1.13 已出具核查单 + 刷新后：客户角色「开始现场核查 →」可点击');
+  ok((await evaluate("document.querySelector('.appt-timeline').innerText")).includes('已出具核查单 · 待双方确认'), 'v1.13 预约时间线：上门核查显示「已出具核查单 · 待双方确认」');
+  ok((await evaluate('document.body.innerText')).includes('核查单已出具，待双方确认'), 'v1.13 下一步卡：核查单已出具，待双方确认');
+  ok((await evaluate('document.body.innerText')).includes('已出具 · 待双方确认：业主 / 委托人在现场核查页填写姓名并勾选「已说明」'), 'v1.13 角色提示：指引业主 / 委托人到现场核查页确认');
+  await click('#appt-to-onsite', 'v1.13 客户：点「开始现场核查 →」');
+  await waitFor("location.hash==='#/onsite'", 'v1.13 客户从预约屏进入现场核查页');
+  await waitFor("!!document.querySelector('#sign-owner') && !document.querySelector('#sign-owner').disabled", 'v1.13 客户进入现场页后可填业主 / 委托人');
+  ok(await evaluate("document.querySelector('[data-action=\"confirm-onsite\"]').disabled === true"), 'v1.13 客户仍不能点「双方确认并更新报价」（只给工程管家）');
+  await role('manager');
+  await waitFor("!!document.querySelector('#sign-inspector') && !document.querySelector('#sign-inspector').disabled", 'v1.13 切回工程管家可签现场核查人');
   await signAndConfirmOnsiteByUi('主流程');
   ok((await evaluate('B18.quote.totals(B18.store.get()).total')) === 1080, '确认后 1080');
   ok((await evaluate('B18.quote.totals(B18.store.get()).pendingCount')) === 3, '确认后仍 3 项待核查');

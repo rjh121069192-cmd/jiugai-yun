@@ -300,11 +300,12 @@
   function timelineHtml(state, appt, ui) {
     var done = state.onsiteConfirmed === true;
     var confirmed = appt.status === 'confirmed';
+    var reportIssued = !done && !!state.onsiteReport;
     var steps = [
       { name: '已提交', desc: '预约信息已记录', state: 'done', time: ui.when(appt.createdAt) || '' },
       { name: confirmed ? '已确认' : '待确认', desc: done ? '已进入现场核查' : (confirmed ? '已确认 · ' + (appt.confirmedBy || '装修业务员') : '等待装修业务员确认时段'), state: (done || confirmed) ? 'done' : 'current', time: '' },
-      { name: '上门核查', desc: done ? '已完成现场核查' : '按预约日期上门', state: done ? 'done' : (confirmed ? 'current' : 'pending'), time: '' },
-      { name: '更新报价', desc: done ? '报价已更新为 1,080 元口径' : '核查后更新暂估单', state: done ? 'current' : 'pending', time: '' }
+      { name: '上门核查', desc: done ? '已完成现场核查' : (reportIssued ? '已出具核查单 · 待双方确认' : '按预约日期上门'), state: (done || reportIssued) ? 'done' : (confirmed ? 'current' : 'pending'), time: '' },
+      { name: '更新报价', desc: done ? '报价已更新为 1,080 元口径' : (reportIssued ? '双方确认后更新暂估单' : '核查后更新暂估单'), state: (done || reportIssued) ? 'current' : 'pending', time: '' }
     ];
     return '<ol class="appt-timeline" aria-label="预约进度">' + steps.map(function (st) {
       return '<li class="appt-tl-item is-' + st.state + '">' +
@@ -404,6 +405,10 @@
     if (appt.keepFloor) extraRows += '<div><dt>木地板</dt><dd>保留原样（保护费用待核）</dd></div>';
     if (appt.phone) extraRows += '<div><dt>手机号</dt><dd>' + esc(appt.phone) + '</dd></div>';
 
+    // v1.13：核查单已出具（onsiteReport 非空、还没完成双方确认）—— 业主 / 委托人在客户系统要能进现场核查页签「业主 / 委托人」并勾选「已说明」。
+    var report = state.onsiteReport || null;
+    var reportIssued = !done && !!report;
+
     var nextCard = done
       ? '' +
         '<section class="b18-card b18-card--brand appointment-next-card">' +
@@ -419,29 +424,36 @@
       : '' +
         '<section class="b18-card b18-card--brand appointment-next-card">' +
           '<p class="appointment-next-cap">下一步</p>' +
-          '<h2>现场记录会改什么？</h2>' +
+          '<h2>' + (reportIssued ? '核查单已出具，待双方确认' : '现场记录会改什么？') + '</h2>' +
           '<ul class="appointment-next-list">' +
             '<li><span class="appointment-next-tag">新增</span><div><strong>基层局部修补</strong><p>3 平方米 × 40 元 = 120 元（额外工序，示例记录）</p></div></li>' +
             '<li><span class="appointment-next-tag">更新</span><div><strong>暂估单</strong><p>960 元 → 1,080 元，并生成待采购清单与进度。</p></div></li>' +
             '<li><span class="appointment-next-tag">仍待确认</span><div><strong>3 项</strong><p>窗边起皮范围、木地板保护费、可施工日期。</p></div></li>' +
           '</ul>' +
-          '<p class="appointment-next-note">装修业务员点「确定预约」后，由工程管家上门核查并录入现场记录。</p>' +
+          '<p class="appointment-next-note">' + (reportIssued
+            ? '请业主 / 委托人在现场核查页填写姓名并勾选「已说明」，工程管家确认后更新报价。'
+            : '装修业务员点「确定预约」后，由工程管家上门核查并录入现场记录。') + '</p>' +
         '</section>';
 
     // v1.6：预约状态 pending → confirmed（业务员「确定预约」）→ 工程管家上门核查；现场确认后去签合同。
     var confirmed = appt.status === 'confirmed';
     var canSales = api.config.roles.can(api.config.session.role, 'confirmAppointment');
     var canManager = api.config.roles.can(api.config.session.role, 'confirmOnsite');
+    // v1.13：已出具核查单后，业主 / 委托人在客户系统也可进现场核查页（能签业主 + 勾选已说明；「双方确认并更新报价」仍只给工程管家）。
+    var canSign = api.config.roles.can(api.config.session.role, 'setOnsiteSign');
+    var canEnterOnsite = canManager || (reportIssued && canSign);
     var primary = done
       ? '<button class="b18-btn b18-btn-primary" type="button" data-go="contract">去签合同 →</button>'
       : (confirmed
-        ? '<button class="b18-btn b18-btn-primary" type="button" id="appt-to-onsite"' + (canManager ? '' : ' disabled') + '>开始现场核查 →</button>'
+        ? '<button class="b18-btn b18-btn-primary" type="button" id="appt-to-onsite"' + (canEnterOnsite ? '' : ' disabled') + '>开始现场核查 →</button>'
         : '<button class="b18-btn b18-btn-primary" type="button" id="appt-confirm"' + (canSales ? '' : ' disabled') + '>确定预约</button>');
     var assigneeText = appt.assignee ? (appt.assignee + (appt.assigneeRole ? '（' + (appt.assigneeRole === 'manager' ? '工程管家' : '装修业务员') + '）' : '')) : '待安排';
     var roleLine = done
       ? ''
       : '<p class="b18-hint appointment-role-hint">当前角色：' + esc(api.config.roles.currentLabel()) + ' · ' + (confirmed
-          ? '上门人员：' + esc(assigneeText) + ' · 现场核查由工程管家出具核查单，双方确认后更新报价'
+          ? (reportIssued
+              ? '核查单 ' + esc(report.code || '') + ' 已出具 · 待双方确认：业主 / 委托人在现场核查页填写姓名并勾选「已说明」，工程管家再确认并更新报价'
+              : '上门人员：' + esc(assigneeText) + ' · 现场核查由工程管家出具核查单，双方确认后更新报价')
           : '「确定预约」由装修业务员或管理员操作') + '（本地演示可在页头切换角色）。</p>';
 
     return '' +

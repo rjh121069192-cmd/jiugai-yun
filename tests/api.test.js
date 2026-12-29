@@ -70,7 +70,7 @@ async function guestAct(action, args) {
 
 test('健康检查 + 登录：只有 3 个独立员工账号（密码 b18demo）；旧 customer 与访客不能登录；未登录 401', async () => {
   const h = await api('GET', '/api/health');
-  eq(h.status, 200); eq(h.body.ok, true); eq(h.body.name, 'b18-jiugai-yun'); eq(h.body.version, '1.12.0');
+  eq(h.status, 200); eq(h.body.ok, true); eq(h.body.name, 'b18-jiugai-yun'); eq(h.body.version, '1.13.0');
   // v1.10：/api/health 的 version 取自已加载引擎（与 contract.js 同源），并带 engineAt（脚本最近一次重编译的时间戳）
   const contractSrc = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'contract.js'), 'utf8');
   ok(contractSrc.includes("B18.version = '" + h.body.version + "'"), '/api/health 版本 = contract.js 的 B18.version');
