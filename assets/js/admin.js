@@ -172,6 +172,8 @@
   }
 
   /* ---------- 登录页 ---------- */
+  // 演示账号共用同一个密码；点下方角色按钮只把账号和密码填进输入框，登录仍走表单提交。
+  var DEMO_PASSWORD = 'b18demo';
   function renderLogin(msg) {
     root.innerHTML =
       '<div class="admin-login">' +
@@ -181,7 +183,7 @@
           '<label class="admin-field"><span>密码</span><input class="admin-input" id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="演示密码 b18demo"></label>' +
           '<p class="admin-error" data-admin-error role="alert"' + (msg ? '' : ' hidden') + '>' + esc(msg || '') + '</p>' +
           '<button class="admin-btn admin-btn-primary admin-btn-block" type="submit" data-admin-login>登录管理系统</button>' +
-          '<div class="admin-demo"><span>演示账号 · 密码 b18demo</span><div class="admin-demo-row">' +
+          '<div class="admin-demo"><span>演示账号 · 密码 b18demo（点下方角色自动填入）</span><div class="admin-demo-row">' +
             '<button type="button" class="admin-demo-btn" data-admin-user="sales">装修业务员 · 李顾问</button>' +
             '<button type="button" class="admin-demo-btn" data-admin-user="manager">工程管家 · 张工</button>' +
             '<button type="button" class="admin-demo-btn" data-admin-user="admin">管理员</button>' +
@@ -1716,7 +1718,20 @@
     var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
     if (!btn || !root.contains(btn)) return;
     if (btn.hasAttribute('data-logout')) { logout(); return; }
-    if (btn.hasAttribute('data-admin-user')) { doLogin(btn.getAttribute('data-admin-user'), 'b18demo'); return; }
+    if (btn.hasAttribute('data-admin-user')) {
+      // 点角色按钮 = 填入演示账号和密码，不自动提交；用户检查/修改后自己点「登录管理系统」。
+      var demoUser = btn.getAttribute('data-admin-user');
+      var uEl = document.getElementById('admin-username');
+      var pEl = document.getElementById('admin-password');
+      if (uEl) uEl.value = demoUser;
+      if (pEl) pEl.value = DEMO_PASSWORD;
+      var demoBtns = root.querySelectorAll('.admin-demo-btn');
+      for (var di = 0; di < demoBtns.length; di++) {
+        demoBtns[di].classList.toggle('is-active', demoBtns[di] === btn);
+      }
+      setLoginError('');
+      return;
+    }
     if (btn.hasAttribute('data-action')) onAction(btn);
   });
 

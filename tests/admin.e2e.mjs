@@ -143,6 +143,13 @@ async function click(selector, label) {
   if (!hit) throw new Error('click target missing: ' + selector + ' (' + label + ')');
   await sleep(240);
 }
+// 登录卡下方角色按钮：点一下只自动填入账号+密码，再由登录按钮提交。
+async function demoLogin(role, label) {
+  await click('[data-admin-user="' + role + '"]', label + ' · 点角色按钮');
+  const filled = await evaluate('(function(){var u=document.getElementById("admin-username"),p=document.getElementById("admin-password");return !!u && !!p && u.value===' + JSON.stringify(role) + ' && p.value==="b18demo";})()');
+  ok(filled, label + '：点角色按钮自动填入账号和密码');
+  await click('[data-admin-login]', label + ' · 点登录');
+}
 async function shot(name) {
   const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   fs.writeFileSync(path.join(shotDir, name + '.png'), Buffer.from(r.data, 'base64'));
@@ -191,9 +198,15 @@ async function main() {
   ok(!(await text('body')).includes('当前登录的是客户账号'), '不再出现「当前登录的是客户账号」提示');
   ok((await text('[data-admin-error]')).includes('账号或密码不对'), 'customer 登录提示：账号或密码不对');
   await shot('a01-admin-login');
+  // 角色按钮只负责自动填入账号和密码，不直接提交登录：逐个点一遍核对输入框内容。
+  for (const role of ['sales', 'manager', 'admin']) {
+    await click('[data-admin-user="' + role + '"]', role + ' 自动填入');
+    const v = await evaluate('(function(){var u=document.getElementById("admin-username"),p=document.getElementById("admin-password"),a=document.querySelector(".admin-demo-btn.is-active");return {u:u?u.value:"",p:p?p.value:"",active:a?a.getAttribute("data-admin-user"):null,form:!!document.querySelector("#admin-login-form"),err:(function(){var e=document.querySelector("[data-admin-error]");return !e||e.hidden;})()};})()');
+    ok(v.u === role && v.p === 'b18demo' && v.active === role && v.form && v.err, '点「' + role + '」自动填入账号和密码，且不自动提交', v);
+  }
 
   /* ---------- 2) 装修业务员：列表 → 预约详情 → 确定预约并安排上门人员（默认张工） ---------- */
-  await click('[data-admin-user="sales"]', 'sales demo login');
+  await demoLogin('sales', 'sales demo login');
   await waitFor("!!document.querySelector('[data-admin-user-name]') && document.querySelector('[data-admin-user-name]').innerText.indexOf('李顾问') >= 0", 'sales logged in');
   ok((await text('[data-admin-role]')) === '装修业务员', '顶栏显示当前角色：装修业务员');
   await waitFor("!!document.querySelector('[data-dashboard-todos]')", 'sales dashboard');
@@ -248,7 +261,7 @@ async function main() {
   ok(true, '退出后回到登录卡');
 
   /* ---------- 2b) 管理员：预约详情可查看、可改派上门人员 ---------- */
-  await click('[data-admin-user="admin"]', 'admin login for dispatch');
+  await demoLogin('admin', 'admin login for dispatch');
   await waitFor("!!document.querySelector('[data-admin-user-name]') && document.querySelector('[data-admin-user-name]').innerText.indexOf('管理员') >= 0", 'admin logged in for dispatch');
   await click('[data-nav="appointments"]', 'nav appointments (admin)');
   await waitFor("!!document.querySelector('[data-appt-table]')", 'appointments table (admin)');
@@ -276,7 +289,7 @@ async function main() {
   await waitFor("!!document.querySelector('#admin-login-form')", 'login after admin dispatch logout');
 
   /* ---------- 3) 工程管家：现场确认 → 施工单 12 道工序 ---------- */
-  await click('[data-admin-user="manager"]', 'manager demo login');
+  await demoLogin('manager', 'manager demo login');
   await waitFor("!!document.querySelector('[data-admin-user-name]') && document.querySelector('[data-admin-user-name]').innerText.indexOf('张工') >= 0", 'manager logged in');
   await click('[data-nav="sites"]', 'nav sites (manager)');
   await waitFor("!!document.querySelector('[data-site-table]')", 'sites table');
@@ -354,7 +367,7 @@ async function main() {
   await waitFor("!!document.querySelector('#admin-login-form')", 'login after manager logout');
 
   /* ---------- 4) 装修业务员：生成合同 + 乙方签字 ---------- */
-  await click('[data-admin-user="sales"]', 'sales login again');
+  await demoLogin('sales', 'sales login again');
   await waitFor("!!document.querySelector('[data-admin-user-name]')", 'sales logged in again');
   await click('[data-nav="contracts"]', 'nav contracts');
   await waitFor("!!document.querySelector('[data-contract-table]')", 'contracts table');
@@ -400,7 +413,7 @@ async function main() {
   ok(r.body.state.contract.amount === 960 && r.body.state.contract.amountUpper === '玖佰陆拾元整', 'API：合同金额大写冻结');
 
   /* ---------- 6) 业务员在详情页只读：施工按钮禁用（需工程管家） ---------- */
-  await click('[data-admin-user="sales"]', 'sales login 3');
+  await demoLogin('sales', 'sales login 3');
   await waitFor("!!document.querySelector('[data-admin-user-name]')", 'sales logged in 3');
   await click('[data-nav="contracts"]', 'nav contracts 2');
   await waitFor(stateAttr(crow, 'data-contract-status') + ' === "signed"', 'contract signed row');
@@ -418,7 +431,7 @@ async function main() {
   await waitFor("!!document.querySelector('#admin-login-form')", 'login after sales logout 3');
 
   /* ---------- 7) 工程管家：开工 → 施工项 → 采购进场 ---------- */
-  await click('[data-admin-user="manager"]', 'manager login 2');
+  await demoLogin('manager', 'manager login 2');
   await waitFor("!!document.querySelector('[data-admin-user-name]') && document.querySelector('[data-admin-user-name]').innerText.indexOf('张工') >= 0", 'manager logged in 2');
   await click('[data-nav="sites"]', 'nav sites 3');
   await waitFor("!!document.querySelector('[data-site-table]')", 'sites table 3');
@@ -471,7 +484,7 @@ async function main() {
   await waitFor("!!document.querySelector('#admin-login-form')", 'login after manager logout 2');
 
   /* ---------- 8) 管理员：看板 / 账号 / 只读 ---------- */
-  await click('[data-admin-user="admin"]', 'admin login');
+  await demoLogin('admin', 'admin login');
   await waitFor("!!document.querySelector('[data-admin-role]') && document.querySelector('[data-admin-role]').getAttribute('data-admin-role') === 'admin'", 'admin logged in');
   await waitFor("!!document.querySelector('[data-dashboard-todos]')", 'admin dashboard');
   await click('[data-nav="accounts"]', 'nav accounts (admin)');
