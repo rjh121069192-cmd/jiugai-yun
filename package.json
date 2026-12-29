@@ -1,6 +1,6 @@
 {
   "name": "b18-jiugai-yun",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "private": true,
   "description": "旧改云 · 免拆翻新在线估价（B18 命题演示原型）：静态前端（局部改跳过风格配色 / 共用访客）+ 零依赖 Node 演示后端（server/）+ 管理系统（admin.html，独立员工账号）",
   "scripts": {

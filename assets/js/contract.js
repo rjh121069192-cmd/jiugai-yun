@@ -3,7 +3,7 @@
 
   var B18 = window.B18 = window.B18 || {};
 
-  B18.version = '1.11.0';
+  B18.version = '1.12.0';
   B18.STORAGE_KEY = 'b18' + '.demo' + '.v1';
 
   // 八个屏与进度阶段的固定顺序。屏 id 同时是路由 #/<id>。

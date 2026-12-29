@@ -153,6 +153,9 @@
 .quote-price-edit { display: inline-flex; align-items: center; gap: 3px; justify-content: flex-end; }
 .quote-yen { color: var(--muted); font-size: 12.5px; }
 .quote-price-edit .quote-input { width: 72px; }
+/* v1.12：单价列预设（assets/js/pick.js）—— ¥ 后面是 .pick 包着的 number 输入框，右侧 ▾ 弹出演示单价；宽度要比纯输入框多留出按钮位 */
+.quote-price-edit .pick { width: 88px; flex: 0 0 auto; }
+.quote-price-edit .pick .quote-input { width: 100%; }
 .quote-remove {
   margin-left: 6px; padding: 0; border: 0; background: transparent;
   color: var(--clay); font-size: 12px; text-decoration: underline; text-underline-offset: 3px;
@@ -314,6 +317,10 @@
   .quote-table--editable .quote-input { width: 14mm !important; }
   .quote-edit-pair { gap: 1mm; }
   .quote-price-edit { gap: 1mm; }
+  /* v1.12：打印时去掉 ▾ 按钮与它的右侧留白，单价数字按原宽度贴右打印 */
+  .quote-price-edit .pick { width: auto !important; }
+  .quote-price-edit .pick-btn { display: none !important; }
+  .quote-price-edit .pick .quote-input { width: 14mm !important; padding: 0 !important; }
   .quote-note-input {
     display: block !important; width: auto !important; min-width: 0 !important; max-width: none !important;
     margin: .5mm 0 0 !important; padding: 0 !important; border: 0 !important;

@@ -1057,7 +1057,7 @@ test('v1.6 八屏顺序：咨询 → 范围 → 风格配色 → 暂估 → 预�
   eq(B18.SCREEN_LIST[2].title, '风格与配色');
   deep(B18.STEP_ORDER, ['inquiry', 'scope', 'design', 'estimate', 'appointment', 'onsite', 'contract', 'updated']);
   eq(B18.STEP_LABELS.scope, '已定范围');
-  eq(B18.version, '1.11.0');
+  eq(B18.version, '1.12.0');
   eq(B18.SCREEN_LIST[6].label, '合同');
   eq(B18.SCREEN_LIST[6].title, '合同签订');
   eq(B18.SCREEN_LIST[7].label, '施工');
@@ -1559,7 +1559,7 @@ test('v1.4 存储清洗：订单与施工单按白名单重建，未知节点 / 
 /* ================= v1.5：全屏上一步 / 多步回退 + 现场核查扩展 + 施工进度扩展 ================= */
 
 test('v1.6 版本与默认状态：version=5，新增 contract；12 道标准工序目录', () => {
-  eq(B18.version, '1.11.0');
+  eq(B18.version, '1.12.0');
   eq(B18.DEFAULT_STATE.version, 5);
   const s = B18.store.get();
   eq(s.version, 5);
@@ -3588,6 +3588,48 @@ test('v1.11 存储清洗：节点验收 / 节点备注 / 竣工申请 / 合同�
   eq(s2.build.nodes[0].acceptAt, 0);
   eq(s2.build.acceptAppliedAt, 0);
   eq(s2.build.acceptedBy, '');
+});
+
+/* ================= v1.12：暂估单单价列演示预设 ================= */
+
+test('v1.12 单价预设：项目库 25 项 + 改造范围 3 个整包都有正数演示单价；选中写回价格并重算', () => {
+  const defs = B18.catalog.PRICE_PRESETS;
+  ok(defs && typeof defs === 'object', 'PRICE_PRESETS 已导出');
+  B18.catalog.LIBRARY.forEach((it) => {
+    const d = defs[it.id];
+    ok(!!d, '预设：有项目库项 ' + it.id);
+    ok(Array.isArray(d.prices) && d.prices.length >= 4, it.id + ' 至少 4 个演示单价');
+    ok(d.prices.every((p) => typeof p === 'number' && isFinite(p) && p > 0), it.id + ' 单价全为正数');
+    eq(d.unit, it.defaultUnit, it.id + ' 菜单单位与项目库默认单位一致');
+    deep(d.prices.slice().sort((a, b) => a - b), d.prices.slice(), it.id + ' 预设单价升序');
+  });
+  ['kitchen_redo', 'bath_redo', 'mep_full_redo'].forEach((id) => {
+    ok(defs[id] && defs[id].prices.length >= 4 && defs[id].prices.every((p) => p > 0), '整包 ' + id + ' 也有演示单价预设');
+  });
+  // 官方样例口径不被预设改动：未选预设时仍 960 / 待核查 3 项
+  const B = boot(makeStorage({}));
+  const t0 = B.quote.totals(B.store.get());
+  eq(t0.officialTotal, 960);
+  eq(t0.officialPending, 3);
+  // 选中预设 40 元/㎡：墙面涂刷 32 × 40 = 1280，进入 officialEdits 并能还原
+  B.actions.updateItem('paint', { price: '40' });
+  const s1 = B.store.get();
+  eq(s1.officialEdits.paint.price, 40);
+  eq(B.quote.totals(s1).officialTotal, 1280);
+  B.actions.resetOfficialItem('paint');
+  eq(B.quote.totals(B.store.get()).officialTotal, 960);
+  // 扩展行：局部改 · 卧室 · 整间重做，第一个项目选中预设 35 → 24 × 35 = 840，其余 5 项仍待核价
+  B.actions.applyScope({ kind: 'partial', room: 'bedroom', extent: 'redo' });
+  const first = B.store.get().customItems[0];
+  eq(first.itemId, 'wall_paint');
+  eq(first.price, null);
+  B.actions.updateItem(first.id, { price: '35' });
+  const s2 = B.store.get();
+  const row = B.quote.rows(s2).filter((r) => r.id === first.id)[0];
+  eq(s2.customItems[0].price, 35);
+  eq(row.amount, 840);
+  eq(B.quote.totals(s2).total, 840);
+  eq(B.quote.totals(s2).pendingCount, 5);
 });
 
 

@@ -44,9 +44,39 @@
     '</td>';
   }
 
+  var UNIT_SHORT = { '平方米': '㎡', '米': '米', '处': '处', '块': '块', '扇': '扇', '套': '套', '个': '个', '组': '组', '间': '间', '项': '项', '种': '种' };
+
+  // v1.12：单价预设 → pick 菜单的 { value, label } 列表。value 必须是纯数字字符串（number 输入框只认数字）；
+  // 按 row.itemId 取 catalog.PRICE_PRESETS，没有预设的项目（例如旧数据缺 itemId）退回普通数字输入框。
+  function pricePresetList(row) {
+    var defs = B18.catalog.PRICE_PRESETS || {};
+    var def = row && row.itemId ? defs[row.itemId] : null;
+    if (!def || !Array.isArray(def.prices) || !def.prices.length || !B18.pick || typeof B18.pick.field !== 'function') return [];
+    var unit = UNIT_SHORT[def.unit] || def.unit || '';
+    return def.prices.map(function (p) {
+      return { value: String(p), label: Number(p).toLocaleString('zh-CN') + ' 元' + (unit ? '/' + unit : '') };
+    });
+  }
+
   function priceCell(row, ui, name, placeholder) {
+    var attrs = 'min="0.01" step="any" inputmode="decimal" data-price="' + ui.esc(row.id) + '" aria-label="单价：' + ui.esc(name) + '"';
+    var list = pricePresetList(row);
+    var control;
+    if (list.length) {
+      // 点右侧 ▾ 弹出该项目的演示单价；选中 → 写回 number 输入框 → input + change 冒泡 → onEditChange → updateItem → 重算合计。
+      control = B18.pick.field({
+        className: 'quote-input b18-num quote-price-input',
+        type: 'number',
+        value: text(row.price),
+        placeholder: placeholder,
+        presets: list,
+        attrs: attrs + ' title="点右侧 ▾ 选演示预设单价（非组委会报价），也可直接输入"'
+      });
+    } else {
+      control = '<input class="quote-input b18-num quote-price-input" type="number" ' + attrs + ' value="' + ui.esc(text(row.price)) + '" placeholder="' + ui.esc(placeholder) + '">';
+    }
     return '<td class="num quote-edit-cell">' +
-      '<div class="quote-cell-line"><span class="quote-price-edit"><span class="quote-yen" aria-hidden="true">¥</span><input class="quote-input b18-num" type="number" min="0.01" step="any" inputmode="decimal" data-price="' + ui.esc(row.id) + '" value="' + ui.esc(text(row.price)) + '" placeholder="' + ui.esc(placeholder) + '" aria-label="单价：' + ui.esc(name) + '"></span></div>' +
+      '<div class="quote-cell-line"><span class="quote-price-edit"><span class="quote-yen" aria-hidden="true">¥</span>' + control + '</span></div>' +
     '</td>';
   }
 
@@ -342,8 +372,8 @@
             '<div class="quote-toolbar-copy">' +
               '<span class="quote-toolbar-kicker">项目库</span>' +
               '<span class="b18-hint">' + (officialMode
-                ? '官方样例 7 条可手动改写，改动会标「已修改」并可还原；也可追加扩展项目，单价留空即待核价。'
-                : '数量为示例，单价留空即待核价，填写后计入合计。') + '</span>' +
+                ? '官方样例 7 条可手动改写，改动会标「已修改」并可还原；也可追加扩展项目，单价留空即待核价；点单价右侧 ▾ 可选演示预设（非组委会报价）。'
+                : '数量为示例，单价留空即待核价，填写后计入合计；点单价右侧 ▾ 可选演示预设（非组委会报价）。') + '</span>' +
             '</div>' +
             '<button class="b18-btn b18-btn-sm b18-btn-ghost" type="button" data-open-library>' + esc(addLibraryLabel) + '</button>' +
           '</div>' +

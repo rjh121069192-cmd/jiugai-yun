@@ -51,14 +51,29 @@
     openInput = null;
   }
 
+  // v1.12：选项可以是字符串，也可以是 { value, label }（例如单价预设：value 是写进输入框的纯数字，label 是带单位的菜单文案）。
+  function normalize(list) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (it) {
+      if (it === null || it === undefined || it === '') return;
+      if (typeof it === 'object') {
+        if (it.value === null || it.value === undefined || it.value === '') return;
+        out.push({ value: String(it.value), label: (it.label === null || it.label === undefined) ? String(it.value) : String(it.label) });
+      } else {
+        out.push({ value: String(it), label: String(it) });
+      }
+    });
+    return out;
+  }
+
   function listOf(input) {
     var wrap = input.closest ? input.closest('[data-pick]') : null;
     if (!wrap) return [];
     var inlineList = wrap.getAttribute('data-pick-list');
     if (inlineList) {
-      try { var arr = JSON.parse(inlineList); return Array.isArray(arr) ? arr.filter(function (x) { return x != null && x !== ''; }) : []; } catch (err) { return []; }
+      try { var arr = JSON.parse(inlineList); return normalize(arr); } catch (err) { return []; }
     }
-    return presets(wrap.getAttribute('data-pick-preset') || '');
+    return normalize(presets(wrap.getAttribute('data-pick-preset') || ''));
   }
 
   function placeMenu(input) {
@@ -95,7 +110,7 @@
     menuEl.setAttribute('data-pick-menu', '');
     var current = String(input.value || '').trim();
     menuEl.innerHTML = list.map(function (t) {
-      return '<button type="button" role="option" class="pick-opt' + (t === current ? ' is-current' : '') + '" data-pick-value="' + esc(t) + '">' + esc(t) + '</button>';
+      return '<button type="button" role="option" class="pick-opt' + (t.value === current ? ' is-current' : '') + '" data-pick-value="' + esc(t.value) + '">' + esc(t.label) + '</button>';
     }).join('');
     document.body.appendChild(menuEl);
     openInput = input;

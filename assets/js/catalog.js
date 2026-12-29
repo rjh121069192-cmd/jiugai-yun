@@ -408,6 +408,46 @@
     appointmentNote: ['保留木地板，期望两周内完成', '家里有老人小孩，请做好防尘保护', '需提前一天电话联系', '工作日白天无人，周末在家']
   };
 
+  // v1.12：暂估单「单价」列的演示预设——点单价右侧 ▾ 直接选一条，数字填进单价并重算小计 / 合计（仍可手打任意正数）。
+  // 全部是演示单价，非组委会数据、非旧改云南报价。键 = 项目库 itemId 或改造范围整包 code；
+  // unit 只用于菜单文案（元/单位），计价仍是「行上的数量 × 工资填的单价」，不读这里。
+  var PRICE_PRESETS = {
+    // 墙顶面
+    wall_paint: { unit: '平方米', prices: [25, 30, 35, 40, 45, 50] },
+    ceiling_paint: { unit: '平方米', prices: [25, 30, 35, 40, 45] },
+    wall_base_repair: { unit: '平方米', prices: [35, 40, 45, 50, 60] },
+    edge_peeling: { unit: '平方米', prices: [30, 40, 50, 60, 80] },
+    plaster_cornice: { unit: '米', prices: [12, 15, 18, 20, 25, 30] },
+    wall_moisture: { unit: '平方米', prices: [25, 30, 35, 40, 50] },
+    local_repair: { unit: '平方米', prices: [30, 35, 40, 45, 50, 60] },
+    // 地面
+    floor_protection: { unit: '平方米', prices: [5, 8, 10, 12, 15, 20] },
+    tile_repair: { unit: '处', prices: [80, 100, 120, 150, 200] },
+    tile_laying: { unit: '平方米', prices: [60, 70, 80, 90, 100, 120] },
+    grout: { unit: '平方米', prices: [8, 10, 12, 15, 20] },
+    skirting: { unit: '米', prices: [10, 15, 20, 25, 30, 40] },
+    threshold_stone: { unit: '块', prices: [80, 100, 120, 150, 200] },
+    // 门窗
+    interior_door_renovation: { unit: '扇', prices: [150, 200, 260, 300, 400, 500] },
+    door_replacement: { unit: '扇', prices: [600, 800, 1000, 1200, 1500, 2000] },
+    door_frame: { unit: '套', prices: [150, 200, 260, 300, 400] },
+    door_lock_hardware: { unit: '套', prices: [60, 80, 100, 150, 200, 300] },
+    window_trim_repair: { unit: '处', prices: [80, 100, 150, 200, 300] },
+    // 柜体与台面
+    cabinet_door_renovation: { unit: '扇', prices: [80, 120, 150, 200, 260, 300] },
+    countertop_replace: { unit: '米', prices: [300, 400, 500, 600, 800, 1000] },
+    cabinet_repair: { unit: '处', prices: [80, 100, 150, 200, 300] },
+    cabinet_hardware: { unit: '套', prices: [50, 80, 100, 150, 200] },
+    // 水电与设备
+    switch_socket_replace: { unit: '个', prices: [12, 15, 20, 25, 30, 40] },
+    light_replace: { unit: '套', prices: [60, 80, 100, 150, 200, 300] },
+    bathroom_hardware: { unit: '套', prices: [200, 300, 400, 500, 800, 1000] },
+    // 改造范围：整间重做 / 整项（按间、按项）
+    kitchen_redo: { unit: '间', prices: [10000, 12000, 15000, 18000, 20000, 25000] },
+    bath_redo: { unit: '间', prices: [8000, 10000, 12000, 15000, 18000, 20000] },
+    mep_full_redo: { unit: '项', prices: [6000, 8000, 10000, 12000, 15000] }
+  };
+
   B18.catalog = {
     COLOR_FAMILIES: COLOR_FAMILIES,
     COLORS: COLORS,
@@ -434,6 +474,7 @@
     ONSITE_WEATHER: ONSITE_WEATHER,
     REPORT_WEATHER: REPORT_WEATHER,
     ISSUE_LEVELS: ISSUE_LEVELS,
-    PRESETS: PRESETS
+    PRESETS: PRESETS,
+    PRICE_PRESETS: PRICE_PRESETS
   };
 })();

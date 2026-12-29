@@ -1729,6 +1729,66 @@ await evaluate("(function(){ B18.store.reset(); B18.session.role='customer'; B18
   await goto('#/knowledge');
   await sleep(200);
 
+  // ===== v1.12：暂估单单价列演示预设（▾ 点选直接填单价） =====
+  await evaluate('B18.actions.resetDemo()');
+  await goto('#/quote');
+  await waitFor("!!document.querySelector('.quote-table [data-price=\"paint\"]')", 'v1.12 官方样例暂估单渲染');
+  ok(await evaluate("!!document.querySelector('[data-row-id=\"paint\"] .quote-price-edit [data-pick-btn]')"), 'v1.12 官方样例单价列带 ▾ 预设按钮');
+  await evaluate("document.querySelector('[data-row-id=\"paint\"] .quote-price-edit [data-pick-btn]').click()");
+  await waitFor("!!document.querySelector('[data-pick-menu] [data-pick-value]')", 'v1.12 单价预设菜单弹出');
+  const priceOpts = await evaluate("Array.prototype.map.call(document.querySelectorAll('[data-pick-menu] [data-pick-value]'),function(b){return b.getAttribute('data-pick-value')+'|'+b.textContent;})");
+  ok(priceOpts.length >= 4, 'v1.12 墙面涂刷预设菜单 ≥4 条演示单价', priceOpts);
+  ok(priceOpts.indexOf('35|35 元/㎡') >= 0, 'v1.12 菜单项 = 纯数字 value + 带单位文案「35 元/㎡」', priceOpts);
+  ok(await evaluate("!!document.querySelector('[data-pick-menu] .pick-opt.is-current[data-pick-value=\"30\"]')"), 'v1.12 当前单价 30 在菜单中高亮');
+  await evaluate("document.querySelector('[data-pick-menu] [data-pick-value=\"35\"]').click()");
+  await waitFor("B18.store.get().officialEdits && B18.store.get().officialEdits.paint && B18.store.get().officialEdits.paint.price===35", 'v1.12 选 35 → 写入官方改写');
+  await waitFor("(document.querySelector('[data-price=\"paint\"]')||{}).value==='35'", 'v1.12 单价输入框回填 35');
+  ok((await evaluate("document.querySelector('[data-quote-total]').textContent")).includes('1,120'), 'v1.12 32㎡ × 35 = ¥1,120 合计同步更新');
+  ok((await evaluate("document.querySelector('[data-row-id=\"paint\"] .quote-amount').textContent")).includes('1,120'), 'v1.12 行小计 ¥1,120');
+  ok(await evaluate("!!document.querySelector('[data-restore-official]')"), 'v1.12 选预设后出现「恢复整份官方样例」');
+  // 选完预设仍可手打
+  await setValue('[data-price="paint"]', '36');
+  await waitFor("B18.store.get().officialEdits.paint.price===36", 'v1.12 选过预设后仍可手动输入单价');
+  ok((await evaluate("document.querySelector('[data-quote-total]').textContent")).includes('1,152'), 'v1.12 手打 36 → 32 × 36 = ¥1,152');
+  // 还原官方样例：回到 960，预设按钮还在
+  await evaluate("B18.actions.resetOfficialItem('paint')");
+  await waitFor("document.querySelector('[data-quote-total]').textContent.includes('960')", 'v1.12 还原官方样例 960');
+  ok(await evaluate("!!document.querySelector('[data-row-id=\"paint\"] .quote-price-edit [data-pick-btn]')"), 'v1.12 还原后预设按钮仍在');
+  // 扩展模板：局部改 · 卧室 · 整间重做（6 行全是待核价）
+  await evaluate('B18.actions.resetDemo()');
+  await evaluate("B18.actions.applyScope({kind:'partial',room:'bedroom',extent:'redo'})");
+  await goto('#/quote');
+  await waitFor("document.querySelectorAll('.quote-table [data-price]').length===6", 'v1.12 卧室整间重做暂估单 6 行');
+  ok((await evaluate("document.querySelectorAll('.quote-price-edit [data-pick-btn]').length")) === 6, 'v1.12 6 行单价都带 ▾ 预设');
+  ok((await evaluate("document.querySelector('.quote-table [data-price]').placeholder")) === '待填', 'v1.12 选预设前单价显示待填');
+  await evaluate("document.querySelector('.quote-table [data-price]').parentNode.querySelector('[data-pick-btn]').click()");
+  await waitFor("!!document.querySelector('[data-pick-menu] [data-pick-value]')", 'v1.12 扩展行单价预设菜单弹出');
+  const extOpts = await evaluate("Array.prototype.map.call(document.querySelectorAll('[data-pick-menu] [data-pick-value]'),function(b){return b.getAttribute('data-pick-value')+'|'+b.textContent;})");
+  ok(extOpts.indexOf('40|40 元/㎡') >= 0, 'v1.12 卧室墙面预设含「40 元/㎡」', extOpts);
+  await evaluate("document.querySelector('[data-pick-menu] [data-pick-value=\"40\"]').click()");
+  await waitFor("B18.store.get().customItems[0].price===40", 'v1.12 扩展行选 40 → 写入 customItems[0].price');
+  await waitFor("(document.querySelector('.quote-table [data-price]')||{}).value==='40'", 'v1.12 扩展行单价回填 40');
+  ok((await evaluate("document.querySelector('[data-quote-total]').textContent")).includes('960'), 'v1.12 24㎡ × 40 = ¥960 暂估合计');
+  ok((await evaluate("document.querySelector('.quote-table [data-row-id] .quote-amount').textContent")).includes('960'), 'v1.12 行小计 ¥960');
+  ok((await evaluate("document.querySelector('.quote-check-head .b18-badge').textContent")).trim() === '5 项', 'v1.12 待核价从 6 项变 5 项');
+  // 不同项目各有自己的预设单位：室内门翻新（扇）
+  await evaluate("(function(){var rows=document.querySelectorAll('.quote-table tr[data-row-id]');for(var i=0;i<rows.length;i++){if(rows[i].textContent.indexOf('室内门翻新')>=0){rows[i].querySelector('.quote-price-edit [data-pick-btn]').click();break;}}})()");
+  await waitFor("!!document.querySelector('[data-pick-menu] [data-pick-value]')", 'v1.12 室内门单价预设菜单弹出');
+  const doorOpts = await evaluate("Array.prototype.map.call(document.querySelectorAll('[data-pick-menu] [data-pick-value]'),function(b){return b.getAttribute('data-pick-value')+'|'+b.textContent;})");
+  ok(doorOpts.indexOf('200|200 元/扇') >= 0, 'v1.12 室内门翻新预设带自己的单位「200 元/扇」', doorOpts);
+  await evaluate("document.body.click()");
+  await waitFor("!document.querySelector('[data-pick-menu]')", 'v1.12 点空白处关闭菜单');
+  // 375px 窄屏：整页不横向溢出（表格在自己的容器里横向滚动）
+  await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
+  await sleep(250);
+  const mQuote = await evaluate('({sw:document.documentElement.scrollWidth, iw:window.innerWidth})');
+  ok(mQuote.sw <= mQuote.iw, 'v1.12 375px 暂估单无整页横向溢出', mQuote);
+  ok((await evaluate("(function(){var w=document.querySelector('.quote-table-wrap');return w.scrollWidth>=w.clientWidth;})()")), 'v1.12 375px 表格容器可横向滚动');
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false });
+  await evaluate('B18.actions.resetDemo()');
+  await goto('#/knowledge');
+  await sleep(200);
+
   ok(consoleErrors.length === 0, '控制台无错误', consoleErrors);
 }
 
