@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="旧改云 v1.13.0 运行与演示说明：启动步骤、5 分钟实机路演路线、逐屏实际效果、实测结果与上台前彩排清单。">
+  <title>旧改云 · 运行与演示说明（v1.13.0 实机路演版）</title>
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --paper-2: #efe7d8;
+      --card: #fffdf8;
+      --ink: #2b2622;
+      --ink-2: #554c43;
+      --muted: #7b7065;
+      --line: #e3d8c7;
+      --line-strong: #d2c3ad;
+      --accent: #b04a2b;
+      --accent-dark: #8a3a20;
+      --accent-soft: #f7e9df;
+      --ok: #2f6a4e;
+      --ok-bg: #eaf3ec;
+      --warn: #8f5616;
+      --warn-bg: #fbf0dd;
+      --info-bg: #f1ede4;
+      --radius: 14px;
+      --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+      --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      letter-spacing: .01em;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    strong { color: var(--ink); }
+    code {
+      font-family: var(--mono);
+      font-size: .9em;
+      background: var(--info-bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .08em .38em;
+      word-break: break-word;
+    }
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px;
+    }
+    .skip-link:focus { top: 12px; }
+    .progress {
+      position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60;
+      background: transparent; pointer-events: none;
+    }
+    .progress i {
+      display: block; height: 100%; width: 100%;
+      background: linear-gradient(90deg, var(--accent), #d38b4f);
+      transform: scaleX(0); transform-origin: 0 50%;
+      transition: transform .08s linear;
+    }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    /* ---------- 封面 ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(1100px 380px at 88% -10%, #e9d3bd 0%, transparent 62%),
+        radial-gradient(720px 340px at -8% 110%, #eadfce 0%, transparent 66%),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image:
+        linear-gradient(to right, rgba(120, 96, 70, .08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 96, 70, .08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, #000, transparent 88%);
+    }
+    .hero-grid {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr);
+      gap: 48px; align-items: end; padding: 66px 0 50px;
+    }
+    .eyebrow {
+      margin: 0 0 14px; color: var(--accent-dark);
+      font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0; font-family: var(--serif); font-weight: 700;
+      font-size: clamp(40px, 6vw, 68px); line-height: 1.12; letter-spacing: .02em;
+    }
+    .hero h1 span { display: inline-block; color: var(--accent); }
+    .hero .lede {
+      margin: 20px 0 0; max-width: 640px; color: var(--ink-2); font-size: 17px; line-height: 1.85;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 42px; padding: 8px 18px; border-radius: 999px;
+      border: 1px solid var(--line-strong); background: var(--card);
+      color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(70, 48, 28, .12); color: var(--ink); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff8f0; }
+    .btn-primary:hover { background: var(--accent-dark); color: #fff; }
+    .btn-ghost { background: transparent; }
+    .hero-card {
+      border: 1px solid var(--line); border-radius: 18px; background: rgba(255, 253, 248, .86);
+      box-shadow: 0 18px 46px rgba(74, 52, 31, .10); padding: 20px 22px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-card h2 {
+      margin: 0 0 8px; font-family: var(--sans); font-size: 13px; letter-spacing: .12em;
+      color: var(--muted); font-weight: 700;
+    }
+    .meta-list { margin: 0; display: grid; gap: 0; }
+    .meta-list div {
+      display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px;
+      padding: 9px 0; border-top: 1px dashed var(--line);
+    }
+    .meta-list dt { color: var(--muted); font-size: 13px; }
+    .meta-list dd { margin: 0; font-size: 14px; line-height: 1.6; word-break: break-word; }
+    .hero-strip {
+      position: relative; border-top: 1px solid var(--line);
+      background: rgba(255, 253, 248, .55);
+    }
+    .hero-strip .wrap {
+      display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 12px 0;
+      color: var(--ink-2); font-size: 13px;
+    }
+    .hero-strip strong { color: var(--ok); }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; }
+
+    /* ---------- 布局与目录 ---------- */
+    .layout {
+      display: grid; grid-template-columns: 236px minmax(0, 780px); gap: 52px;
+      justify-content: space-between; padding: 44px 0 80px; align-items: start;
+    }
+    .toc {
+      position: sticky; top: 24px; align-self: start;
+      max-height: calc(100vh - 48px); overflow: auto;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+      padding: 16px 12px 12px;
+    }
+    .toc-title {
+      margin: 0 10px 8px; color: var(--muted); font-size: 12px; font-weight: 700;
+      letter-spacing: .16em;
+    }
+    .toc nav { display: grid; gap: 2px; }
+    .toc-link {
+      display: flex; align-items: baseline; gap: 8px; padding: 7px 10px;
+      border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.5;
+      text-decoration: none;
+    }
+    .toc-link:hover { background: var(--info-bg); color: var(--ink); }
+    .toc-link.is-active { background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; }
+    .toc-num { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .toc-link.is-active .toc-num { color: var(--accent); }
+
+    .content { min-width: 0; }
+    .doc-section { scroll-margin-top: 24px; margin: 0 0 56px; }
+    .doc-section:last-child { margin-bottom: 0; }
+    .sec-kicker {
+      margin: 0 0 8px; color: var(--accent); font-size: 12px; font-weight: 700;
+      letter-spacing: .16em; font-family: var(--mono);
+    }
+    .content h2 {
+      margin: 0 0 14px; font-family: var(--serif); font-size: clamp(26px, 3.2vw, 32px);
+      line-height: 1.35; letter-spacing: .01em;
+    }
+    .content h3 { margin: 28px 0 10px; font-size: 19px; line-height: 1.5; }
+    .content h4 { margin: 18px 0 8px; font-size: 15px; letter-spacing: .04em; color: var(--ink-2); }
+    .content p { margin: 0 0 14px; }
+    .content ul, .content ol { margin: 0 0 16px; padding-left: 1.45em; }
+    .content li { margin: 5px 0; }
+    .content li::marker { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+    .nowrap { white-space: nowrap; }
+
+    /* ---------- 表格 ---------- */
+    .table-wrap {
+      margin: 14px 0 20px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--card); overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 14px; line-height: 1.65; }
+    th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: var(--info-bg); color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: #fdf9f0; }
+    td:first-child { color: var(--ink); font-weight: 600; }
+
+    /* ---------- 提示块 ---------- */
+    .callout {
+      margin: 16px 0 20px; padding: 14px 18px; border-radius: var(--radius);
+      border: 1px solid var(--line); background: var(--card);
+      border-left: 4px solid var(--ink-2);
+    }
+    .callout > :last-child { margin-bottom: 0; }
+    .callout > strong:first-child { display: inline-block; margin-bottom: 2px; }
+    .callout ul { margin-bottom: 0; }
+    .callout-info { background: var(--info-bg); border-left-color: var(--ink-2); }
+    .callout-ok { background: var(--ok-bg); border-color: #c9dfd0; border-left-color: var(--ok); }
+    .callout-warn { background: var(--warn-bg); border-color: #eddcba; border-left-color: var(--warn); }
+    .callout-accent { background: var(--accent-soft); border-color: #efd0be; border-left-color: var(--accent); }
+
+    /* ---------- 代码 ---------- */
+    pre {
+      position: relative; margin: 12px 0 18px; padding: 16px 18px;
+      overflow-x: auto; border: 1px solid #3a332d; border-radius: 12px;
+      background: #241f1b; color: #f3eadc; font-size: 13.5px; line-height: 1.7;
+    }
+    pre code {
+      display: block; background: none; border: 0; padding: 0; color: inherit;
+      font-family: var(--mono); font-size: inherit; word-break: normal; white-space: pre;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px; border: 1px solid rgba(255, 246, 230, .28);
+      border-radius: 6px; background: rgba(255, 246, 230, .08); color: #f3eadc;
+      font: 12px/1.4 var(--sans); padding: 4px 9px; cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 246, 230, .18); }
+    .copy-btn:focus-visible { outline: 2px solid #f3c59a; outline-offset: 2px; }
+
+    /* ---------- 步骤卡 ---------- */
+    .step {
+      margin: 18px 0; padding: 22px 24px 18px;
+      border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+      box-shadow: 0 8px 26px rgba(74, 52, 31, .05);
+    }
+    .step-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 6px; }
+    .step-no {
+      flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: #fff8f0; font-family: var(--mono); font-weight: 700; font-size: 15px;
+    }
+    .step-head h3 { margin: 0; font-size: 19px; line-height: 1.45; flex: 1 1 auto; }
+    .step-sub { margin: 3px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .pill {
+      flex: 0 0 auto; display: inline-flex; align-items: center; padding: 2px 10px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--info-bg);
+      color: var(--ink-2); font-size: 12px; font-weight: 700; line-height: 1.6; white-space: nowrap;
+    }
+    .step-body h4 { margin-top: 16px; color: var(--accent-dark); font-size: 13px; letter-spacing: .12em; }
+    .step-body ol, .step-body ul { margin-bottom: 6px; }
+    .effect {
+      margin: 14px 0 12px; padding: 12px 16px; border-radius: 12px;
+      background: var(--ok-bg); border: 1px solid #c9dfd0;
+    }
+    .effect > strong:first-child { display: block; color: var(--ok); font-size: 13px; letter-spacing: .08em; margin-bottom: 4px; }
+    .effect ul { margin: 0; padding-left: 1.3em; }
+    .effect li { margin: 4px 0; }
+    .say {
+      margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent);
+      background: #fcf5ee; color: var(--ink-2); font-size: 14.5px; border-radius: 0 10px 10px 0;
+    }
+    .say span { display: inline-block; margin-right: 8px; color: var(--accent-dark); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+
+    /* ---------- 小卡片组 ---------- */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 20px; }
+    .mini {
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+      padding: 16px 18px;
+    }
+    .mini h3 { margin: 0 0 6px; font-size: 16px; }
+    .mini p:last-child, .mini ul:last-child { margin-bottom: 0; }
+    .mini .tagline { display: block; margin-bottom: 4px; color: var(--accent-dark); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+
+    .checklist { list-style: none; padding-left: 0 !important; display: grid; gap: 10px; margin-bottom: 18px !important; }
+    .checklist li {
+      position: relative; margin: 0; padding: 12px 16px 12px 44px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    }
+    .checklist li::before {
+      content: ""; position: absolute; left: 16px; top: 17px; width: 16px; height: 16px;
+      border: 2px solid var(--accent); border-radius: 4px; background: #fffaf2;
+    }
+    .checklist li strong { display: inline; }
+
+    .account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 20px; }
+    .account {
+      border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--card);
+    }
+    .account strong { display: block; }
+    .account span { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+
+    .route-list { columns: 2; column-gap: 20px; margin: 12px 0 18px; padding-left: 1.4em; }
+    .route-list li { break-inside: avoid; }
+
+    .footer {
+      border-top: 1px solid var(--line); background: var(--paper-2);
+      padding: 26px 0 36px; color: var(--muted); font-size: 13px; line-height: 1.7;
+    }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    .footer a { color: var(--ink-2); }
+
+    /* ---------- 窄屏 ---------- */
+    @media (max-width: 980px) {
+      .wrap { width: min(100% - 32px, 820px); }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 30px; }
+      .hero-card { max-width: 540px; }
+      .layout { display: block; padding: 0 0 56px; }
+      .toc {
+        position: sticky; top: 0; z-index: 30; max-height: none;
+        margin: 0 -16px 26px; padding: 10px 16px;
+        display: flex; align-items: center; gap: 8px; overflow-x: auto;
+        border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+        background: rgba(246, 241, 231, .96); backdrop-filter: blur(8px);
+        -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+      }
+      .toc-title { display: none; }
+      .toc nav { display: flex; gap: 8px; flex-wrap: nowrap; }
+      .toc-link {
+        flex: 0 0 auto; padding: 4px 11px; border: 1px solid var(--line);
+        border-radius: 999px; background: var(--card); font-size: 13px; white-space: nowrap;
+      }
+      .toc-link.is-active { border-color: #e2bca8; background: var(--accent-soft); }
+      .doc-section { scroll-margin-top: 66px; margin-bottom: 44px; }
+      .grid-2, .account-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 15.5px; }
+      .wrap { width: calc(100% - 28px); }
+      .hero h1 { font-size: 38px; }
+      .hero .lede { font-size: 15.5px; }
+      .btn { width: 100%; }
+      .step { padding: 18px 16px 14px; border-radius: 14px; }
+      .step-head { flex-wrap: wrap; }
+      .step-head h3 { flex-basis: calc(100% - 56px); font-size: 17px; }
+      .step-head .pill { margin-left: 54px; }
+      .content h2 { font-size: 25px; }
+      .route-list { columns: 1; }
+      pre { padding: 14px 12px; font-size: 12.5px; }
+      .copy-btn { top: 6px; right: 6px; }
+      th, td { padding: 9px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    /* ---------- 打印 ---------- */
+    @page { size: A4; margin: 14mm 13mm 14mm; }
+    @media print {
+      html { scroll-behavior: auto; }
+      body { background: #fff; color: #1f1b18; font-size: 10.5pt; line-height: 1.62; }
+      .progress, .toc, .skip-link, .copy-btn, .cta-row, .hero-strip { display: none !important; }
+      .hero { background: #fff; border-bottom: 1px solid #bbb; }
+      .hero::before { display: none; }
+      .hero-grid { display: block; padding: 0 0 10pt; }
+      .hero h1 { font-size: 28pt; }
+      .hero-card { box-shadow: none; background: #fff; margin-top: 10pt; max-width: none; }
+      .wrap { width: 100%; }
+      .layout { display: block; padding: 12pt 0 0; }
+      .content { max-width: none; }
+      .doc-section { margin-bottom: 16pt; break-inside: auto; }
+      .content h2 { font-size: 17pt; break-after: avoid; }
+      .content h3 { font-size: 12.5pt; break-after: avoid; }
+      .callout, .mini, .account, .checklist li, tr, .step-head, .effect, .say { break-inside: avoid; }
+      .step { box-shadow: none; padding: 10pt 12pt 8pt; margin: 8pt 0; break-inside: auto; }
+      .table-wrap { overflow: visible; border-color: #bbb; }
+      table { min-width: 0; font-size: 8.8pt; }
+      th, td { padding: 5pt 6pt; }
+      pre { background: #f4f1ec; color: #1f1b18; border-color: #bbb; white-space: pre-wrap; overflow: visible; page-break-inside: avoid; }
+      pre code { white-space: pre-wrap; }
+      code { background: #f4f1ec; border-color: #ccc; }
+      a { color: #1f1b18; text-decoration: none; }
+      .footer { background: #fff; border-top-color: #bbb; padding: 8pt 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">官鸥黑客松 · AI+现代商贸 · B18 旧房免拆翻新在线服务</p>
+        <h1>旧改云<br><span>运行与演示说明</span></h1>
+        <p class="lede">从启动到 5 分钟实机路演：三种打开方式、一条官方样例主线、每一步的真实页面反馈，以及上台前必须过一遍的彩排清单。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://rjh121069192-cmd.github.io/jiugai-yun/" target="_blank" rel="noopener">打开在线演示 ↗</a>
+          <a class="btn" href="https://rjh121069192-cmd.github.io/jiugai-yun/admin.html" target="_blank" rel="noopener">打开管理系统 ↗</a>
+          <a class="btn btn-ghost" href="#route">直接看 5 分钟路线 ↓</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="路演速览">
+        <h2>路演速览 / v1.13.0</h2>
+        <dl class="meta-list">
+          <div><dt>启动命令</dt><dd><code>npm start</code>（零 npm 依赖）</dd></div>
+          <div><dt>运行环境</dt><dd>Node ≥ 22.5；本次实测 Node v24.14.0</dd></div>
+          <div><dt>客户系统</dt><dd><code>http://127.0.0.1:8787/</code></dd></div>
+          <div><dt>管理系统</dt><dd><code>http://127.0.0.1:8787/admin.html</code></dd></div>
+          <div><dt>演示账号</dt><dd><code>sales</code> / <code>manager</code> / <code>admin</code>；密码连点角色按钮自动填入</dd></div>
+          <div><dt>备份视频</dt><dd><code>deliverables/b18-demo-3min.mp4</code>（预录）</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="hero-strip">
+      <div class="wrap">
+        <span><span class="dot"></span><strong>2026-12-29 复测全过</strong></span>
+        <span>calc 97 组 / 2,469 断言</span>
+        <span>api 12 组 / 694 断言</span>
+        <span>e2e 593 项</span>
+        <span>admin.e2e 163 项</span>
+        <span>admin-static 28 项</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc" id="toc" aria-label="页内目录">
+      <p class="toc-title">页内目录</p>
+      <nav>
+        <a class="toc-link" href="#quick"><span class="toc-num">01</span>一分钟看懂</a>
+        <a class="toc-link" href="#start"><span class="toc-num">02</span>启动步骤</a>
+        <a class="toc-link" href="#prepare"><span class="toc-num">03</span>上台前 60 秒</a>
+        <a class="toc-link" href="#route"><span class="toc-num">04</span>5 分钟实机路线</a>
+        <a class="toc-link" href="#effects"><span class="toc-num">05</span>实际效果与口径</a>
+        <a class="toc-link" href="#extras"><span class="toc-num">06</span>可选演示点</a>
+        <a class="toc-link" href="#verify"><span class="toc-num">07</span>已实测的验收结果</a>
+        <a class="toc-link" href="#trouble"><span class="toc-num">08</span>故障处置</a>
+        <a class="toc-link" href="#appendix"><span class="toc-num">09</span>速查表</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+
+      <section class="doc-section" id="quick">
+        <p class="sec-kicker">01 / QUICK START</p>
+        <h2>三种打开方式，路演只用第一种</h2>
+        <p>同一份仓库有三张面孔：本机 Node 完整演示、GitHub Pages 在线体验、离线文件双击。页面一致，但<strong>数据存哪里、角色怎么切</strong>不同。上台实机请用本机 Node 模式；在线与离线用来体验和兜底。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>场景</th><th>入口</th><th>数据与角色</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>路演实机（推荐）</td>
+                <td><code>npm start</code> → <code>http://127.0.0.1:8787/</code> 与 <code>/admin.html</code></td>
+                <td>Node 零依赖后端 + SQLite；客户系统是免登录的共用「访客」；员工在管理端独立登录；管理员可代行两个员工角色。</td>
+              </tr>
+              <tr>
+                <td>在线体验</td>
+                <td><a href="https://rjh121069192-cmd.github.io/jiugai-yun/" target="_blank" rel="noopener">客户页</a> · <a href="https://rjh121069192-cmd.github.io/jiugai-yun/admin.html" target="_blank" rel="noopener">管理页</a></td>
+                <td>GitHub Pages 纯静态；数据在浏览器 <code>localStorage</code>；客户页页头可切客户 / 装修业务员 / 工程管家；管理端登录同样在浏览器本地完成。</td>
+              </tr>
+              <tr>
+                <td>离线兜底</td>
+                <td>双击仓库里的 <code>index.html</code> / <code>admin.html</code></td>
+                <td>纯静态，无构建、无外部请求；数据与在线版一样存在本机浏览器，换浏览器或清缓存即丢失。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info">
+          <strong>链接实测</strong>
+          <p>交付时访问在线客户页返回 HTTP 200；<code>assets/js/contract.js</code> 返回 <code>B18.version = '1.13.0'</code>。在线地址：<br>
+          <code>https://rjh121069192-cmd.github.io/jiugai-yun/</code><br>
+          <code>https://rjh121069192-cmd.github.io/jiugai-yun/admin.html</code></p>
+        </div>
+        <div class="callout callout-warn">
+          <strong>注意：在线静态页和本机 8787 不是同一份数据</strong>
+          <p>Pages 版没有 <code>/api</code> 后端，订单存在当前浏览器的 <code>localStorage</code>；本机 <code>npm start</code> 版存在 SQLite，客户系统与管理系统两个窗口共用一份数据。彩排与路演都以本机 8787 为准，不要把两个窗口对半开成“一个 Pages、一个 8787”。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="start">
+        <p class="sec-kicker">02 / START</p>
+        <h2>启动步骤</h2>
+
+        <h3>方式 A · 本机完整演示（路演用）</h3>
+        <p>需要 <strong>Node ≥ 22.5</strong>（用到内置 <code>node:sqlite</code>），浏览器用 Chrome 或 Edge。仓库<strong>零 npm 依赖</strong>，不需要 <code>npm install</code>。</p>
+        <pre><code>cd F:\ai现代商贸比赛\jiugai-yun
+npm start</code></pre>
+        <p>看到下面三行即启动成功（地址与数据库路径按本机实际输出为准）：</p>
+        <pre><code>[B18] 旧改云演示后端已启动：http://127.0.0.1:8787/
+[B18] 客户系统：http://127.0.0.1:8787/    管理系统：http://127.0.0.1:8787/admin.html
+[B18] 数据库：…\server\data\b18.db</code></pre>
+        <p class="small muted">启动时若出现 <code>ExperimentalWarning: SQLite is an experimental feature</code> 属正常提示，不影响服务。终端窗口不要关闭；停止服务按 <code>Ctrl+C</code>。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>打开</th><th>地址</th><th>身份</th></tr></thead>
+            <tbody>
+              <tr><td>客户系统</td><td><code>http://127.0.0.1:8787/</code></td><td>免登录，自动进入共用「访客」</td></tr>
+              <tr><td>管理系统</td><td><code>http://127.0.0.1:8787/admin.html</code></td><td>员工账号 <code>sales</code> / <code>manager</code> / <code>admin</code></td></tr>
+              <tr><td>健康检查</td><td><code>http://127.0.0.1:8787/api/health</code></td><td>返回版本与引擎时间，用于确认后端在线</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>30 秒健康检查</h4>
+        <pre><code>Invoke-RestMethod http://127.0.0.1:8787/api/health</code></pre>
+        <p>期望结果：<code>ok : True</code>、<code>name : b18-jiugai-yun</code>、<code>version : 1.13.0</code>。本次实测返回：</p>
+        <pre><code>{"ok":true,"name":"b18-jiugai-yun","version":"1.13.0","engineAt":1798510182560}</code></pre>
+
+        <h4>登录管理系统</h4>
+        <p>打开 <code>/admin.html</code> 后，点登录卡下方的角色按钮（装修业务员 · 李顾问 / 工程管家 · 张工 / 管理员），账号与演示密码会<strong>自动填入</strong>，再点「登录管理系统」。演示密码：<code>b18demo</code>。角色按钮不会直接登录，只是填表。</p>
+
+        <h4>环境变量（换端口 / 换数据库）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>变量</th><th>默认值</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td><code>PORT</code></td><td><code>8787</code></td><td>服务端口</td></tr>
+              <tr><td><code>HOST</code></td><td><code>127.0.0.1</code></td><td>监听地址</td></tr>
+              <tr><td><code>B18_DB</code></td><td><code>server/data/b18.db</code></td><td>SQLite 文件；<code>*.db*</code> 不入库</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>彩排想要一份全新的空白状态，用时间戳新建临时库即可（PowerShell）：</p>
+        <pre><code>$env:B18_DB = Join-Path $env:TEMP ("b18-stage-" + (Get-Date -Format 'HHmmss') + ".db")
+npm start</code></pre>
+        <p>端口 8787 被占用时：</p>
+        <pre><code>$env:PORT = 8788
+npm start</code></pre>
+        <p>之后把地址里的 8787 换成 8788 即可，数据文件不变。</p>
+
+        <h3>方式 B · 在线体验 / 纯静态</h3>
+        <p>不用启动服务：直接打开上方的在线客户页与管理页；或在仓库目录双击 <code>index.html</code>、<code>admin.html</code>。没有 <code>/api/health</code> 时会自动进入纯静态演示模式：状态写 <code>localStorage</code>，客户页页头出现角色切换，管理端登录在浏览器内校验。刷新不丢数据，但换浏览器、换设备或清除站点数据就清空。</p>
+      </section>
+
+      <section class="doc-section" id="prepare">
+        <p class="sec-kicker">03 / BEFORE THE PITCH</p>
+        <h2>上台前 60 秒</h2>
+        <ul class="checklist">
+          <li><strong>换一份新库再启动。</strong> 用上面的 <code>B18_DB</code> 时间戳命令给出全新状态；客户页第一步应停在「咨询」，预约列表为空。默认库 <code>server/data/b18.db</code> 留着上一轮彩排的进度时，换新库或先停服再删掉该文件。</li>
+          <li><strong>两窗并排：</strong>左窗客户系统 <code>http://127.0.0.1:8787/</code>，右窗管理系统 <code>/admin.html</code>。右窗用 <code>admin</code>（管理员）登录即可一条线做完所有员工动作；若想展示岗位分离，再用 <code>sales</code> / <code>manager</code> 分别登录。</li>
+          <li><strong>备份已打开：</strong>另一个浏览器窗口打开 <a href="https://rjh121069192-cmd.github.io/jiugai-yun/" target="_blank" rel="noopener">Pages 在线客户页</a>；本机播放器加载好 <code>deliverables/b18-demo-3min.mp4</code>。视频是<strong>预录</strong>，只作断网或时间失控时兜底。</li>
+          <li><strong>按 5 分钟路线彩排到 4 分 30 秒以内。</strong> 重点是 960 → 1,080 的现场确认与合同金额口径；施工段只走「两条采购 + 第一道工序验收」，后面 11 道留给讲解，不现场点完。</li>
+          <li><strong>浏览器缩放 100%，关闭无关通知。</strong> 客户页在 375px 窄屏下已验证无横向溢出；投影分辨率不确定时优先用竖屏主内容区，而不是把两窗缩到极小。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="route">
+        <p class="sec-kicker">04 / 5-MINUTE LIVE DEMO</p>
+        <h2>5 分钟实机路线</h2>
+        <p>主线走<strong>官方样例</strong>：客厅 · 32㎡ 净墙面，「整屋全改 · 轻改 · 半包」。客户系统 8 屏（咨询 / 范围 / 风格配色 / 暂估 / 预约 / 现场核查 / 合同 / 施工），管理系统在此路线里用到「预约确认」「工地进度」「合同签订」三处。下表是节奏总览，后面是逐屏操作与实际效果。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>时间</th><th>环节</th><th>窗口</th><th>关键动作</th><th>要看到的实际结果</th></tr></thead>
+            <tbody>
+              <tr><td>0:00–0:30</td><td>咨询</td><td>客户</td><td>点开现场确认加价题</td><td>固定答案给出 3×40=120、960+120=1,080</td></tr>
+              <tr><td>0:30–1:20</td><td>范围 / 配色</td><td>客户</td><td>生成清单 → 选官方样例风格 → 米白设为主色</td><td>方案写入清单与主色，进入暂估单</td></tr>
+              <tr><td>1:20–2:00</td><td>暂估 / 下单</td><td>客户</td><td>看 32㎡×30 与 3 项待核查 → 确认下单</td><td>暂估 ¥960；生成 DD 单号并冻结 ¥960</td></tr>
+              <tr><td>2:00–2:40</td><td>预约 / 确认</td><td>客户 → 管理</td><td>填 4 个必填提交 → 确定预约并安排上门</td><td>状态变「已确定预约 · 待现场核查」，记录上门人员</td></tr>
+              <tr><td>2:40–3:30</td><td>现场核查</td><td>管理 → 客户 → 管理</td><td>出具核查单 → 业主签字 → 双方确认并更新报价</td><td>HC 单号；暂估 ¥1,080；SG 施工单；订单仍 ¥960</td></tr>
+              <tr><td>3:30–4:10</td><td>合同</td><td>管理 + 客户</td><td>生成合同 → 乙方签 → 甲方签</td><td>合同生效：¥960、26 天、30/30/30/10；施工解锁</td></tr>
+              <tr><td>4:10–4:45</td><td>施工</td><td>管理 + 客户</td><td>2 条采购到场 → 开工交底完成 → 客户验收</td><td>「已完成 · 待客户验收」→ 验收后下一节点解锁</td></tr>
+              <tr><td>4:45–5:00</td><td>收口</td><td>—</td><td>讲边界与来源，不继续点完 12 道工序</td><td>留 1 分钟问答或切备份视频</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="step" id="step1">
+          <div class="step-head">
+            <span class="step-no">01</span>
+            <div>
+              <h3>咨询：先给依据，不急着报价</h3>
+              <p class="step-sub">0:00–0:30 · 客户窗 · <code>#/knowledge</code></p>
+            </div>
+            <span class="pill">固定问答</span>
+          </div>
+          <div class="step-body">
+            <h4>操作</h4>
+            <ol>
+              <li>打开客户窗 <code>http://127.0.0.1:8787/</code>，确认顶部 8 步条从「咨询」开始，身份条显示「访客 · 客户（共用）」。</li>
+              <li>在「先把钱花在哪，问清楚。」问答区点开现场确认加价相关的一题。</li>
+            </ol>
+            <div class="effect">
+              <strong>实际效果</strong>
+              <ul>
+                <li>答案给出：现场确认新增基层局部修补 <strong>3㎡ × 40 元 = 120 元</strong>；<strong>960 + 120 = 1,080 元</strong>，并带「组委会模拟资料」依据标签。</li>
+                <li>全页共 3 组 12 题固定问答，只引用组委会 7 条模拟记录；扩展规则题标注「演示规则」。没有自由输入框，没有大模型调用。</li>
+              </ul>
+            </div>
+            <p class="say"><span>一句话</span>“先把计价逻辑问清楚，再谈方案和价格——这里只引用组委会 7 条模拟记录。”</p>
+          </div>
+        </article>
+
+        <article class="step" id="step2">
+          <div class="step-head">
+            <span class="step-no">02</span>
+            <div>
+              <h3>范围与配色：官方样例的清单 + 米白主色</h3>
+              <p class="step-sub">0:30–1:20 · 客户窗 · <code>#/scope</code> → <code>#/design</code></p>
+            </div>
+            <span class="pill">16 色预置示意</span>
+          </div>
+          <div class="step-body">
+            <h4>操作</h4>
+            <ol>
+              <li>点顶部步骤条「范围」。保留默认的「整屋全改 · 轻改 · 半包」，点「生成清单，去选风格 →」。</li>
+              <li>进入「风格配色」：选「官方样例」风格（该风格给出米白 / 浅灰两版配色），点「米白」色卡，再点「设为主色」。</li>
+              <li>点底部「用「米白」生成暂估单 →」。</li>
+            </ol>
+            <div class="effect">
+              <strong>实际效果</strong>
+              <ul>
+                <li>改造范围写入方案，清单随范围生成；原本 3 项待核价的扩展项不在这里编价。</li>
+                <li>风格页有 6 个风格卡、共 16 色（官方 2 + 演示 14）；同时最多对比 3 色；「设为主色」后方案摘要出现主色，进入暂估单的按钮才可用。</li>
+                <li>页内注明「预置配色示意 · 非实拍」「不代表真实色号」。16 张图是同一客厅底图离线生成的 webp，不调用图像模型。</li>
+              </ul>
+            </div>
+            <p class="say"><span>一句话</span>“配色是预置示意；真正落地的是把范围、风格、主色和清单变成一份可回溯的方案。”</p>
+          </div>
+        </article>
+
+        <article class="step" id="step3">
+          <div class="step-head">
+            <span class="step-no">03</span>
+            <div>
+              <h3>暂估与下单：¥960 和 3 项「待核查」</h3>
+              <p class="step-sub">1:20–2:00 · 客户窗 · <code>#/quote</code></p>
+            </div>
+            <span class="pill">DD 订单号</span>
+          </div>
+          <div class="step-body">
+            <h4>操作</h4>
+            <ol>
+              <li>点顶部「暂估」。指出墙面涂刷 <strong>32㎡ × 30 元 = ¥960</strong>，以及待核查清单里的 3 项：窗边起皮范围、木地板保护、可施工日期。</li>
+              <li>点底部「确认下单 →」。</li>
+              <li>（可选 10 秒）若想展示单价预设：点墙面涂刷单价右侧 ▾，选 35 元/㎡ → 合计变 ¥1,120 并出现「已修改」；演示下一步前点单行还原或「恢复官方样例」回到 ¥960。</li>
+            </ol>
+            <div class="effect">
+              <strong>实际效果</strong>
+              <ul>
+                <li>合计 ¥960 只来自已定价条目；3 项待核查只显示「待核查」，不写 ¥0，也不进合计。</li>
+                <li>确认下单后生成 <strong>DD-YYYYMMDD-NNNN</strong> 订单，下单金额 <strong>¥960 冻结</strong>，页面跳到「预约现场核查」。</li>
+                <li>之后再改暂估不会回写这笔订单（见第 5 步后的口径校准）。</li>
+              </ul>
+            </div>
+            <p class="say"><span>一句话</span>“先把不确定项标出来，再给一个可以逐行解释的暂估价。”</p>
+          </div>
+        </article>
+
+        <article class="step" id="step4">
+          <div class="step-head">
+            <span class="step-no">04</span>
+            <div>
+              <h3>预约与确认：客户提交，管理端安排</h3>
+              <p class="step-sub">2:00–2:40 · 客户窗 + 管理窗（<code>admin</code> 已登录）</p>
+            </div>
+            <span class="pill">预约确认</span>
+          </div>
+          <div class="step-body">
+            <h4>操作</h4>
+            <ol>
+              <li>客户窗填「上门时间」「上门时段」「上门地址」「联系人」（手机号选填），点「提交预约（演示） →」。</li>
+              <li>管理窗左侧点「预约确认」→ 该订单点「查看 · 确定预约」→ 在预约处理里选中上门人员（如 张工 · 工程管家）→ 点「确定预约并安排上门」。</li>
+            </ol>
+            <div class="effect">
+              <strong>实际效果</strong>
+              <ul>
+                <li>空表单提交会逐项报错，不写入预约状态；提交成功后时间线出现「已提交」，状态为「待确认」。</li>
+                <li>管理端确认后状态变「已确定预约 · 待现场核查」，记录上门人员与确认时间；工作台待办同步往下走。</li>
+                <li>这一步没有“切角色”把戏：客户动作只在客户窗，员工动作只在管理端登录后发生。</li>
+              </ul>
+            </div>
+            <p class="say"><span>一句话</span>“客户提交预约，业务动作在管理端完成——权限由服务端复核，不靠前端隐藏按钮。”</p>
+          </div>
+        </article>
+
+        <article class="step" id="step5">
+          <div class="step-head">
+            <span class="step-no">05</span>
+            <div>
+              <h3>现场核查：出具快照 → 双方确认 → 才改价</h3>
+              <p class="step-sub">2:40–3:30 · 管理窗 → 客户窗 → 管理窗</p>
+            </div>
+            <span class="pill">HC / SG 单号</span>
+          </div>
+          <div class="step-body">
+            <h4>操作</h4>
+            <ol>
+              <li><strong>管理窗：</strong>工作台待办点「去核查」，或左侧「工地进度」→ 现场核查。填核查表（可点「未记录项全部标为正常」），保留本次新增「基层局部修补 3㎡ × 40 元 = 120 元」；点「出具核查单」。</li>
+              <li><strong>客户窗：</strong>回到「预约」屏，此时「开始现场核查 →」已可点；进入现场核查页，填写「业主 / 委托人」并勾选「已说明」。</li>
+              <li><strong>管理窗：</strong>填写现场核查人并勾选「已说明」；点「双方确认并更新报价」。</li>
+            </ol>
+            <div class="effect">
+              <strong>实际效果</strong>
+              <ul>
+                <li>核查单没出具时，客户侧「开始现场核查 →」与「双方确认并更新报价」都置灰/不可点。</li>
+                <li>点「出具核查单」生成 <strong>HC-YYYYMMDD-NNNN</strong>，页面显示「已出具 · 待双方确认」，核查单预览写 960 → 1,080；<strong>此时报价仍是 ¥960</strong>。</li>
+                <li>双方签齐并确认后：暂估单 / 施工确认金额变 <strong>¥1,080</strong>（960 + 120），生成施工单 <strong>SG-YYYYMMDD-NNNN</strong> 与 12 道标准工序；3 项待核查仍保持待核查。</li>
+                <li>订单金额不回写，仍是下单时冻结的 <strong>¥960</strong>。</li>
+              </ul>
+            </div>
+            <p class="say"><span>一句话</span>“出具只是快照，双方确认才改价；每一步都有单据和状态，不靠口头。”</p>
+          </div>
+        </article>
+
+        <div class="callout callout-warn">
+          <strong>口径校准：合同金额是 ¥960，不是 ¥1,080</strong>
+          <ul>
+            <li>官方主线在暂估 ¥960 时点「确认下单」，订单金额冻结为 ¥960。</li>
+            <li>现场确认后，暂估单与施工屏更新为 ¥1,080；但 <code>order.total</code> 不回写。</li>
+            <li>生成合同时合同价款 = 下单冻结金额：<strong>¥960.00 / 大写「玖佰陆拾元整」</strong>；工期 26 天，付款节点 30% / 30% / 30% / 10%（288 / 288 / 288 / 96 元）。</li>
+            <li>这是 v1.13.0 的当前实现，<code>admin.e2e</code> 明确断言 <code>contract.amount === 960</code> 且 <code>amountUpper === '玖佰陆拾元整'</code>；旧 README 里「合同 ¥1,080」已按实测更正。讲解时照屏幕念，不要说合同 1,080。</li>
+          </ul>
+        </div>
+
+        <article class="step" id="step6">
+          <div class="step-head">
+            <span class="step-no">06</span>
+            <div>
+              <h3>合同：生成、两方签、生效解锁施工</h3>
+              <p class="step-sub">3:30–4:10 · 管理窗 + 客户窗 · <code>#/contract</code></p>
+            </div>
+            <span class="pill">HT 合同号</span>
+          </div>
+          <div class="step-body">
+            <h4>操作</h4>
+            <ol>
+              <li><strong>管理窗：</strong>左侧「合同签订」→ 访客行点「生成合同」→ 生成 <strong>HT-YYYYMMDD-NNNN</strong>；打开合同 / 工地详情，按页面提示完成装修业务员（乙方）签字。</li>
+              <li><strong>客户窗：</strong>顶部「合同」→ 勾选「已阅读并同意合同条款」→ 完成甲方签字。</li>
+            </ol>
+            <div class="effect">
+              <strong>实际效果</strong>
+              <ul>
+                <li>合同草稿显示：价款 ¥960.00、大写「玖佰陆拾元整」、工期 26 天、四笔付款节点（签约款 / 开工款 / 中期款 / 尾款）、5 条默认条款与 3 项待核查说明。</li>
+                <li>只有一方签字时不生效，施工保持锁定；两方签齐后状态变「已生效」，流程进入「已签合同」，施工解锁。</li>
+                <li>合同草稿期业务员可修改条款、补充说明或撤回重签；生效后金额、条款与签字冻结。</li>
+              </ul>
+            </div>
+            <p class="say"><span>一句话</span>“现场确认决定报什么价，下单金额冻结合同价款，双方签完才允许进场施工。”</p>
+          </div>
+        </article>
+
+        <article class="step" id="step7">
+          <div class="step-head">
+            <span class="step-no">07</span>
+            <div>
+              <h3>施工：采购逐级进场，客户验收才解锁下一道</h3>
+              <p class="step-sub">4:10–4:45 · 管理窗（工地进度）+ 客户窗（施工）· <code>#/build</code></p>
+            </div>
+            <span class="pill">12 道工序</span>
+          </div>
+          <div class="step-body">
+            <h4>操作</h4>
+            <ol>
+              <li><strong>管理窗：</strong>左侧「工地进度」→ 施工。采购区有两条：墙面涂料 32㎡、基层修补材料 3㎡。逐条点「采购下单」→「登记到货」→「验收入场」。</li>
+              <li><strong>管理窗：</strong>点第一道「开工交底」开始 → 勾选施工项 →「完成节点」。</li>
+              <li><strong>客户窗：</strong>顶部「施工」→ 顶部「待您验收」卡 → 点「确认验收」（或填写原因后「退回返工」）。</li>
+            </ol>
+            <div class="effect">
+              <strong>实际效果</strong>
+              <ul>
+                <li>采购状态逐级：待采购 → 已下单 → 已到货 → 已进场；到货数量不足时验收按钮禁用并显示缺口；采购推进不改变报价。</li>
+                <li>管理端完成节点后，节点显示「已完成 · 待客户验收」；客户验收前下一道工序不能开工，验收后下一节点解锁。</li>
+                <li>全套 12 道标准工序、55 个施工项；进度按 12 道节点平均，全部完成并经由客户验收后到 100%，再提交竣工验收、客户确认。</li>
+                <li>台上只做第一道即可说明门禁；整套 12 道 + 竣工验收已在自动化 <code>e2e</code> / <code>admin.e2e</code> 中跑通。</li>
+              </ul>
+            </div>
+            <p class="say"><span>一句话</span>“采购、施工、验收在同一条状态链上：客户不点确认，下一道就开不了工。”</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="doc-section" id="effects">
+        <p class="sec-kicker">05 / WHAT REALLY HAPPENS</p>
+        <h2>实际效果与口径</h2>
+        <p>这张表是“屏幕上能看到什么”和“背后实际是什么”的对照，彩排前把口径对齐，问答环节不会被带偏。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>环节</th><th>现场可见效果</th><th>实现口径（如实说）</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>旧改知识问答</td>
+                <td>3 组 12 题固定问答，带依据标签；问及现场加价时给出 3×40=120、合计 1,080。</td>
+                <td>规则检索 + 固定答案，只引用组委会 7 条模拟记录；扩展规则题标「演示规则」。<strong>无大模型、无自由输入</strong>。</td>
+              </tr>
+              <tr>
+                <td>风格与配色</td>
+                <td>6 个风格卡、16 色；最多 3 色并排对比，可设主色；页内提示非实拍。</td>
+                <td>同一张 CC0 客厅底图离线生成 16 张 webp 示意（官方 2 + 演示 14）；<strong>不是实时 AI 出图</strong>，不代表真实涂料色号。</td>
+              </tr>
+              <tr>
+                <td>暂估与现场更新</td>
+                <td>32㎡ × 30 = ¥960，3 项待核查不写 ¥0；现场确认后 3㎡ × 40 = ¥120，合计 ¥1,080。</td>
+                <td>按数量 × 单价规则计算；待核查项不入合计；扩展清单的单价是演示预设，已填价的扩展项进独立的「演示填写」小计，不计入官方 960 / 1,080。</td>
+              </tr>
+              <tr>
+                <td>订单与合同</td>
+                <td>DD / HC / SG / HT 自动编号；合同 ¥960.00、26 天、30/30/30/10 付款节点；两方签完生效。</td>
+                <td>下单金额、合同金额冻结；合同金额取 <code>order.total</code>，所以官方主线是 ¥960 而非 ¥1,080；HC 是核查快照，双方确认才改报价。</td>
+              </tr>
+              <tr>
+                <td>采购与施工</td>
+                <td>2 条采购逐级进场；12 道工序、55 个施工项；节点「待客户验收」→ 验收后解锁下一道；全部验收进度 100%。</td>
+                <td>采购项由已定价行派生（墙面涂料 32㎡、基层修补材料 3㎡）；进度 = 12 道节点平均；状态由员工在管理端人工推进并记录，<strong>不是现场实时监控</strong>。</td>
+              </tr>
+              <tr>
+                <td>数据持久化与权限</td>
+                <td>刷新后订单、预约、核查单、合同、验收仍在；员工账号互不越权。</td>
+                <td>本机模式落 SQLite（4 张表）；服务端用同一套 <code>roles.js</code> 复核，越权返回 403。静态 / Pages 模式改存浏览器 <code>localStorage</code>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>路演时不要这样讲</strong>
+          <ul>
+            <li>不说“接了大模型 / 实时生成装修效果图”：知识问答是 12 题固定规则，配色是 16 张预置示意。</li>
+            <li>不说“合同价 1,080”：官方主线是暂估 ¥960 → 现场确认后报价 ¥1,080，但合同按 ¥960 下单冻结额生成。</li>
+            <li>不说“真实下单 / 支付 / 电子签章 / 实时工地监控”：没有接入支付、CA 签章、短信或工单系统，所有记录与价格均为演示数据。</li>
+            <li>不说“3 分钟视频是现场录屏”：<code>deliverables/b18-demo-3min.mp4</code> 是预录备份视频。</li>
+            <li>价格只来自组委会 B18 模拟资料 CSV（7 条记录）与页面标注的演示预设，不构成真实报价或服务承诺。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="doc-section" id="extras">
+        <p class="sec-kicker">06 / OPTIONAL DEMOS</p>
+        <h2>可选演示点（问答或加时用）</h2>
+        <div class="grid-2">
+          <div class="mini">
+            <h3>局部改：少一屏也能走完</h3>
+            <p class="tagline">约 20 秒</p>
+            <p>在「范围」切到「局部改」（整间重做 / 只改一部分）→ 点「生成清单，去暂估单 →」。<strong>实际效果：</strong>步骤条与「上一步」跳过「风格配色」，直接进暂估单；清单数量为示例，单价为空显示「待核价」，不写 ¥0。</p>
+          </div>
+          <div class="mini">
+            <h3>单价预设：一行改价、可还原</h3>
+            <p class="tagline">约 15 秒</p>
+            <p>在「暂估」点任意单价右侧 ▾，按 元/㎡、元/扇、元/间 选演示单价。例：墙面涂刷 32㎡ 选 35 → 行小计与合计变 ¥1,120，出现「已修改」；点单行还原回到 ¥960。</p>
+          </div>
+          <div class="mini">
+            <h3>岗位分离：按钮禁用 + 服务端 403</h3>
+            <p class="tagline">约 30 秒</p>
+            <p>管理端换 <code>sales</code>（李顾问）看不到工程管家的“双方确认并更新报价”；换 <code>manager</code>（张工）不能签乙方；<code>admin</code> 可代行两类员工动作，但不能代替客户签甲方。管理端禁用只是提示，<code>/api/actions</code> 会按角色复核并返回 403。</p>
+          </div>
+          <div class="mini">
+            <h3>刷新不丢：真实落库</h3>
+            <p class="tagline">约 10 秒</p>
+            <p>做完现场确认后按 F5：现场确认、¥1,080 暂估、核对单与施工单仍在。本机模式写 <code>server/data/b18.db</code>（或 <code>B18_DB</code> 指定文件）；重启服务同一数据库仍然有效。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="verify">
+        <p class="sec-kicker">07 / VERIFIED</p>
+        <h2>已实测的验收结果</h2>
+        <p>2026-12-29 在 Windows PowerShell、Node <strong>v24.14.0</strong> / npm 11.9.0 下复跑，结果如下。全部命令在仓库根目录执行。</p>
+        <pre><code>node tests/calc.test.js          # 97 test groups passed, 2469 assertions.
+node tests/api.test.js           # 12 api test groups passed, 694 assertions.
+node tests/e2e.mjs               # 593 checks, 0 failed
+node tests/admin.e2e.mjs         # 163 checks, 0 failed
+node tests/admin-static.e2e.mjs  # 28 checks, 0 failed</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>检查</th><th>方式</th><th>本次结果</th></tr></thead>
+            <tbody>
+              <tr><td>本机服务冒烟</td><td>临时端口 8799 + 临时 SQLite，<code>npm start</code> 同款入口</td><td><code>/api/health</code> 返回 <code>ok:true</code>、<code>name:b18-jiugai-yun</code>、<code>version:1.13.0</code>；<code>/</code> 200（4,203 字节）；<code>/admin.html</code> 200（1,606 字节）；<code>/api/guest/state</code> 200</td></tr>
+              <tr><td>在线 Pages</td><td><code>https://rjh121069192-cmd.github.io/jiugai-yun/</code></td><td>客户页 HTTP 200；<code>assets/js/contract.js</code> 返回 <code>B18.version = '1.13.0'</code></td></tr>
+              <tr><td>前端全链路 e2e</td><td>本机 Chrome headless（<code>file://</code> 纯静态模式，默认 1440×1100）</td><td>593 项检查，0 失败；含 375px 窄屏无横向溢出、打印 PDF 生成、控制台无错误</td></tr>
+              <tr><td>管理端 e2e</td><td>真实临时 SQLite + 随机端口 + Chrome headless</td><td>163 项检查，0 失败；含共用访客、三角色权限、合同 960 断言、12 道工序与竣工验收</td></tr>
+              <tr><td>管理端纯静态 e2e</td><td>只托管静态文件、无 <code>/api</code> 后端 + Chrome headless</td><td>28 项检查，0 失败；无脚本错误、无外部网络请求</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">说明：<code>e2e.mjs</code> 默认调用 <code>C:/Program Files/Google/Chrome/Application/chrome.exe</code>，Chrome 装在别处时用环境变量 <code>CHROME</code> 指定；<code>admin-static.e2e.mjs</code> 没有对应的 npm script，直接用 <code>node</code> 运行。</p>
+      </section>
+
+      <section class="doc-section" id="trouble">
+        <p class="sec-kicker">08 / TROUBLESHOOTING</p>
+        <h2>故障处置</h2>
+        <div class="grid-2">
+          <div class="mini">
+            <h3>页面打开是「纯静态演示」或没有共用访客</h3>
+            <p>确认地址栏是 <code>http://127.0.0.1:8787/</code>，不是 <code>file://</code> 或 Pages；终端里 <code>npm start</code> 仍在运行，且 <code>http://127.0.0.1:8787/api/health</code> 可访问。三者缺一，页面会回落到 localStorage 模式。</p>
+          </div>
+          <div class="mini">
+            <h3><code>npm start</code> 报错 / 端口占用</h3>
+            <p>Node &lt; 22.5 会缺 <code>node:sqlite</code>，换 Node 22.5+；端口被占用就 <code>$env:PORT = 8788</code> 后重启，并把两个窗口地址的 8787 一并换掉。</p>
+          </div>
+          <div class="mini">
+            <h3>管理端点登录没反应 / 提示密码错误</h3>
+            <p>账号是 <code>sales</code> / <code>manager</code> / <code>admin</code>（小写），演示密码 <code>b18demo</code>。先点登录卡下方角色按钮自动填入，再点「登录管理系统」；不要用客户身份登录。</p>
+          </div>
+          <div class="mini">
+            <h3>流程停在上一次彩排的进度</h3>
+            <p>停服后换新库（重新执行 <code>B18_DB=…时间戳…</code> 再 <code>npm start</code>），或在客户页点页头「重置」。不要手改 <code>server/data/b18.db</code> 或其他正在使用的数据库。</p>
+          </div>
+          <div class="mini">
+            <h3>现场网络不稳 / Pages 打不开</h3>
+            <p>本机 8787 不依赖外网；Pages 只作备份。若投影机或浏览器出问题，打开 <code>deliverables/b18-demo-3min.mp4</code> 预录视频，口播同一条 5 分钟路线。</p>
+          </div>
+          <div class="mini">
+            <h3>演示时间不够了</h3>
+            <p>施工只做采购与第一道验收即收口；不要现场点 12 道工序。把「12 道工序全部验收 = 100%」交给已通过的 e2e 结果与口头说明。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="appendix">
+        <p class="sec-kicker">09 / APPENDIX</p>
+        <h2>速查表</h2>
+
+        <h3>账号与身份</h3>
+        <div class="account-grid">
+          <div class="account"><strong>访客（共用客户）</strong><span>客户系统免登录自动进入；只能做客户动作：方案 / 下单 / 预约提交 / 甲方签字 / 节点验收。服务端不提供员工动作。</span></div>
+          <div class="account"><strong>sales · 装修业务员（李顾问）</strong><span>确定预约并安排上门、生成合同、签乙方、修改 / 撤回草稿合同。</span></div>
+          <div class="account"><strong>manager · 工程管家（张工）</strong><span>现场核查、出具核查单、双方确认并更新报价、采购推进、施工节点与验收提交。</span></div>
+          <div class="account"><strong>admin · 管理员</strong><span>可代行装修业务员 / 工程管家的全部员工动作；不能代替客户做客户专属动作。演示密码同上。</span></div>
+        </div>
+
+        <h3>客户系统 8 屏路由</h3>
+        <ol class="route-list">
+          <li><code>#/knowledge</code> 咨询</li>
+          <li><code>#/scope</code> 范围</li>
+          <li><code>#/design</code> 风格配色</li>
+          <li><code>#/quote</code> 暂估</li>
+          <li><code>#/appointment</code> 预约</li>
+          <li><code>#/onsite</code> 现场核查</li>
+          <li><code>#/contract</code> 合同</li>
+          <li><code>#/build</code> 施工</li>
+        </ol>
+        <p class="small muted">直接访问：<code>http://127.0.0.1:8787/#/quote</code>；局部改会跳过 <code>#/design</code>。</p>
+
+        <h3>单据编号速记</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>前缀</th><th>含义</th><th>产生时机</th></tr></thead>
+            <tbody>
+              <tr><td><code>DD-</code></td><td>订单</td><td>客户在暂估单点「确认下单」</td></tr>
+              <tr><td><code>HC-</code></td><td>现场核查单</td><td>工程管家 / 管理员点「出具核查单」</td></tr>
+              <tr><td><code>SG-</code></td><td>施工单</td><td>双方确认并更新报价后生成，附 12 道标准工序</td></tr>
+              <tr><td><code>HT-</code></td><td>合同</td><td>装修业务员 / 管理员点「生成合同」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>相关文档与文件</h3>
+        <ul>
+          <li><a href="one-page.html">一页落地说明</a>：一句话、26 小时新增、AI 能力边界、数据口径。</li>
+          <li><a href="flow-manual.html">流程实施手册</a>：逐屏 / 接口 / 状态 / 门禁说明。</li>
+          <li><a href="backend.md">后端说明</a>：表结构、接口、同构引擎、角色动作矩阵。</li>
+          <li><a href="../deliverables/b18-demo-3min.mp4">3 分钟备份演示视频</a>（预录，5.1 MB）。</li>
+          <li><a href="https://github.com/rjh121069192-cmd/jiugai-yun" target="_blank" rel="noopener">GitHub 仓库</a>：源码、测试与本文档。</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>旧改云 · 免拆翻新在线估价 · B18 旧房免拆翻新在线服务</span>
+      <span>运行与演示说明 · 对应 v1.13.0 · 2026-12-29 · 单文件离线可用</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 进度条 + 目录高亮：滚动时取最后一个越过视口上沿的 section
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      var bar = document.getElementById('progressBar');
+      var toc = document.getElementById('toc');
+
+      function setActive(id) {
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('is-active', on);
+          if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+        });
+        if (toc && toc.scrollWidth > toc.clientWidth + 8) {
+          var active = toc.querySelector('.toc-link.is-active');
+          if (active) {
+            var target = active.offsetLeft - (toc.clientWidth - active.offsetWidth) / 2;
+            toc.scrollTo({ left: Math.max(0, target), behavior: 'auto' });
+          }
+        }
+      }
+
+      var ticking = false;
+      function onScroll() {
+        ticking = false;
+        var doc = document.documentElement;
+        var y = window.pageYOffset || doc.scrollTop || 0;
+        var max = doc.scrollHeight - window.innerHeight;
+        if (bar) { bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')'; }
+        var current = sections.length ? sections[0].id : '';
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= 150) { current = sections[i].id; }
+        }
+        setActive(current);
+      }
+      function requestScroll() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+      }
+      window.addEventListener('scroll', requestScroll, { passive: true });
+      window.addEventListener('resize', requestScroll);
+      window.addEventListener('hashchange', requestScroll);
+      onScroll();
+
+      // 代码块复制按钮：file:// 下 navigator.clipboard 可能不可用，保留 execCommand 退路
+      Array.prototype.forEach.call(document.querySelectorAll('pre'), function (pre) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = '复制';
+        btn.setAttribute('aria-label', '复制代码块');
+        btn.addEventListener('click', function () {
+          var codeEl = pre.querySelector('code');
+          var text = codeEl ? codeEl.textContent : pre.textContent;
+          function done() {
+            btn.textContent = '已复制';
+            window.setTimeout(function () { btn.textContent = '复制'; }, 1400);
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            if (ok) { done(); } else { btn.textContent = '请手动复制'; window.setTimeout(function () { btn.textContent = '复制'; }, 1600); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+</body>
+</html>
