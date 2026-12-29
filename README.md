@@ -16,7 +16,7 @@
 | GitHub 仓库链接 | <https://github.com/rjh121069192-cmd/jiugai-yun>（公开） |
 | 封版版本 | Git 标签 **`v1.13.0`**（`main` 分支；`v1.12.0` / `v1.11.0` 保留为历史标签）；`package.json` / `assets/js/contract.js` / `/api/health` 版本同源 |
 | 可在线体验 | <https://rjh121069192-cmd.github.io/jiugai-yun/> （GitHub Pages，纯静态本地演示模式） |
-| 一页落地说明（含 26 小时新增内容） | [`docs/one-page.html`](docs/one-page.html)（单文件，双击可开） |
+| 一页落地说明（应用场景 / 赛前已有 → 26 小时改动对照） | [`docs/one-page.html`](docs/one-page.html)（单文件，双击可开） |
 | 运行与演示说明（实机路演版） | [`docs/run-demo.html`](docs/run-demo.html)（单文件：启动步骤 / 5 分钟路线 / 实际效果 / 彩排清单） |
 | 3 分钟备份演示视频 | [`deliverables/b18-demo-3min.mp4`](deliverables/b18-demo-3min.mp4)（**预录**，答题 / 路演备份用） |
 | 5 分钟实机路演 | 见「5 分钟演示路线」；约 4 分钟走完，留 1 分钟问答 |
@@ -43,7 +43,7 @@
 
 ## 26 小时内新增了什么
 
-一天之内从 0 到封版，v1.0 → v1.13 共 13 个版本（逐版明细见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md) 与 [`tests/acceptance.md`](tests/acceptance.md)）。封版说明的完整叙述在 [`docs/one-page.html`](docs/one-page.html) 第 2 节。
+一天之内从 0 到封版，v1.0 → v1.13 共 13 个版本（逐版明细见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md) 与 [`tests/acceptance.md`](tests/acceptance.md)）。应用场景与「赛前已有 → 26 小时现场改动」对照见 [`docs/one-page.html`](docs/one-page.html)。
 
 - **v1.0–v1.5**：8 屏主线（咨询 / 范围 / 配色 / 暂估 / 预约 / 现场 / 合同 / 施工）；16 色配色工作室（预置示意）、25 项项目库、6 个方案模板、变更记录；全行可编辑与官方样例恢复；全屏「← 上一步 / ↺ 回退」；施工进度、甘特图、S 曲线、施工日报、材料消耗、人材机成本。
 - **v1.6**：合同签订与生效、12 道标准工序 / 55 个施工项、三角色权限、零依赖 Node 演示后端（`node:sqlite` 4 张表 + `node:vm` 同构引擎 + HttpOnly 会话）、管理系统 `admin.html`。
@@ -125,7 +125,7 @@ tools/build-colors.py     由底图批量生成 16 张配色示意 webp
 
 | 文档 | 内容 |
 | --- | --- |
-| [`docs/one-page.html`](docs/one-page.html) | 一页落地说明：一句话、26 小时新增、开源复用与实现、AI 能力边界、数据口径、5 分钟路径、下一步合作建议 |
+| [`docs/one-page.html`](docs/one-page.html) | 一页落地说明：应用场景、赛前已有（0 项可运行功能）与 26 小时现场改动对照、实测结果与口径边界、落地路径 |
 | [`docs/run-demo.html`](docs/run-demo.html) | 运行与演示说明：三种打开方式、启动步骤、5 分钟实机路线、逐屏实际效果、实测结果、故障处置与彩排清单 |
 | [`docs/flow-manual.html`](docs/flow-manual.html) | 流程实施手册（页面 / 接口 / 状态 / 门禁逐节点说明，第 11 节为 v1.11 增量） |
 | [`docs/backend.md`](docs/backend.md) | 演示后端与管理系统：表结构、接口、同构引擎、角色动作矩阵 |
